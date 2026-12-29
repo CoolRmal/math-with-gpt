@@ -12,7 +12,9 @@ $$
 
 **NV** says that no subset of the reals meets each rational translation class in exactly one point. **HT** says every everywhere-defined symmetric linear operator on every Hilbert space is bounded. **HAT** says every everywhere-defined linear map between any two Hilbert spaces is bounded.
 
-The proof uses factorial digits to turn a sequence witnessing unboundedness into a Vitali selector. HT supplies such a sequence by a finite-dimensional spectral argument. Neither countable choice nor dependent choice is assumed.
+**Known result.** [Larson and Zapletal, Lemma 0.1 (ZF version)](https://paulblarson.github.io/automorphisms_revised_ZF.pdf) give the sequential obstruction via an E₀-selector.
+
+**Argument in this note.** We give a direct factorial-digit variant for rational translations. The Hilbert-space step extracts a sequence witnessing unboundedness from global HT using partial choice and top eigenspaces. Neither countable choice nor dependent choice is assumed.
 
 [Proof (PDF)](NV-HT.pdf) · [TeX](NV-HT.tex)
 
@@ -24,7 +26,9 @@ $$
 
 **BP** says every subset of Cantor space has the Baire property. **UBP** is the uniform boundedness principle for arbitrary families of bounded linear maps from a Banach space into a normed space. **CC** is countable choice for arbitrary nonempty sets.
 
-A meager ideal gives exponential growth in finite trees of enumerations. A coordinate operator test gives a polynomial upper bound. This also explains why the [earlier separation in bare ZF](../Countable-Choice-UBP.pdf) cannot hold under determinacy.
+**Known results.** [Fellhauer, §3.3](https://doi.org/10.4115/jla.2017.9.1) derives weak choice principles from UBP. The interval partition lemma is due to Jalali-Naini and [Talagrand](https://doi.org/10.4064/sm-67-1-13-43).
+
+**Argument in this note.** We define an ideal of positions where earlier enumerations determine a rule for the next enumeration. Counting branching levels then forces exponential growth, contradicting the polynomial bound from either restricted operator test. This also explains why the [earlier separation in bare ZF](../Countable-Choice-UBP.pdf) cannot hold under determinacy.
 
 [Proof (PDF)](BP-UBP.pdf) · [TeX](BP-UBP.tex)
 

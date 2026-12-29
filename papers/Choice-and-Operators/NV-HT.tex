@@ -46,6 +46,15 @@ spaces over the same field. We allow real and complex spaces.
 Neither countable choice nor dependent choice is assumed.
 \end{thm}
 
+\lead{Known result}
+Larson and Zapletal \cite[Lemma 0.1]{LZ} obtain an $E_0$-selector from
+a failure of sequential continuity for homomorphisms of suitable groups.
+They also explain the passage to a Vitali selector. For Banach spaces
+this gives Lemma 1 below: an unbounded image of a bounded sequence
+yields, by rescaling a subsequence, a null sequence whose images stay
+away from zero. A normed target embeds in its completion. We give a direct
+variant using factorial digits in place of binary subsets.
+
 \begin{lem}
 In $\ZF+\mathsf{NV}$ every linear map $T:X\to Y$ from a Banach space
 to a normed space takes bounded sequences to bounded sequences.
@@ -78,6 +87,14 @@ Use the least $j$ giving a nonempty such set, then its least real.
 This rule defines a transversal, since every class meets $[0,1)$.
 \end{proof}
 \page{The Hilbert space argument}{How symmetry supplies the witnesses}
+\lead{What this note proves}
+The missing step for a general Hilbert domain is to obtain a sequence
+witnessing unboundedness. We derive it from global $\mathsf{HT}$ using
+partial choice and top eigenspaces. Combining this with the known
+sequential result yields the equivalence on page 1. We make no claim
+of priority for the equivalence. For related diagonal operators in
+choiceless Hilbert spaces see \cite[Section 8.5.4]{BFK}.
+
 \begin{lem}
 In $\ZF+\mathsf{HT}$, every unbounded linear map $T:H\to K$ between
 Hilbert spaces has a sequence of unit vectors with unbounded image.
@@ -123,4 +140,14 @@ auxiliary direct sums.
 
 \medskip
 \noindent\small\emph{Research draft developed with ChatGPT. Not peer reviewed.}
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\bibitem{LZ} P. Larson and J. Zapletal,
+\href{https://paulblarson.github.io/automorphisms_revised_ZF.pdf}{\emph{Discontinuous homomorphisms, selectors and automorphisms of the complex field (in ZF)}}, June 2, 2020, Lemma 0.1.
+\bibitem{BFK} B. Blackadar, I. Farah and A. Karagila,
+\href{https://arxiv.org/abs/2304.09602}{\emph{Hilbert Spaces Without Countable AC}},
+arXiv:2304.09602, Section 8.5.4.
+\end{thebibliography}
+\endgroup
 \end{document}

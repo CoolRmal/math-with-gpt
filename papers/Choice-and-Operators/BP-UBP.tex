@@ -49,6 +49,14 @@ on spaces $\ell^2(I)$.
 In particular, $\ZF+\AD$ proves $\UB\iff\CC$.
 \end{thm}
 
+\lead{Prior work and contribution}
+The implication $\CC\Rightarrow\UB$ is standard. Fellhauer
+\cite[Theorems 3.3.5 and 3.3.8]{F} derives partial multiple choice and
+partial asymptotic choice from $\UB$. The interval lemma on page 2 is
+classical. Here we use an ideal of enumeration rules and count branching
+levels to deduce full $\CC$ under $\BP$, even from either restricted
+operator test. This is the argument of this note. Priority is unverified.
+
 \lead{The operator test}
 We use real scalars, with the same proof over the complex field.
 Let $(S_n)_{n\ge1}$ be any sequence of nonempty sets and
@@ -70,8 +78,8 @@ By contrapositive there is $x\in\ell^2(I)$ for which
 $n\sup_{s\in S_n}|x(n,s)|$ is unbounded. On the infinite set $J$ of
 indices where this exceeds one, take
 $F_n=\{s:|x(n,s)|>1/n\}$. Finite sums give (*) with $C=\|x\|_2^2$.
-This test is related to Fellhauer's partial asymptotic choice
-argument \cite[Theorem 3.3.8]{F}.
+For finite $S_n$, (*) specializes Fellhauer's bound to $\lambda_n=n^2$.
+This direct argument also covers arbitrary $S_n$ using just (3) or (4).
 
 \lead{First reduction}
 Applying (*) to $S_n=\prod_{k<n}X_k$ for nonempty $X_k$ gives $\MC$,
@@ -97,6 +105,10 @@ $\I$ is an ideal. If $\omega\in\I$, recursion
 $e_k=g_k((e_j)_{j<k})$ gives all enumerations, and $e_k(0)$ chooses from
 $X_k$, a contradiction.
 
+\lead{Classical interval lemma}
+We use the Baire-property-to-partition direction of the
+Jalali-Naini--Talagrand characterization of meager ideals \cite{J,T}.
+We include the argument to keep track of choice in $\ZF$.
 \begin{lem}
 There is a partition of $\omega$ into successive nonempty finite intervals
 $B_1,B_2,\ldots$ such that no member of $\I$ contains infinitely many
@@ -180,6 +192,11 @@ Finally $\AD$ implies $\BP$. \hfill$\square$
 \bibitem{F} A. F. D. Fellhauer, \emph{On the relation of three theorems
 of analysis to the axiom of choice},
 \href{https://doi.org/10.4115/jla.2017.9.1}{J. Logic Anal. 9 (2017), paper 1}.
+\bibitem{J} S.-A. Jalali-Naini, \emph{The monotone subsets of Cantor space,
+filters and descriptive set theory}, doctoral thesis, University of Oxford, 1976.
+\bibitem{T} M. Talagrand, \emph{Compacts de fonctions mesurables et filtres
+non mesurables}, \href{https://doi.org/10.4064/sm-67-1-13-43}{Studia Math.
+67 (1980), 13--43}.
 \end{thebibliography}
 \endgroup
 \end{document}
