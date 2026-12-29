@@ -1,0 +1,185 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt,headsep=17pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{18334C}
+\definecolor{teal}{HTML}{00675F}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Baire regularity, uniform boundedness and countable choice}]{hyperref}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\linespread{1.06}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\topic}{The operator test}
+\fancyhead[L]{\small\sffamily\color{ink}Uniform boundedness and countable choice}
+\fancyhead[R]{\small\sffamily\color{teal}\topic}
+\fancyfoot[L]{\small\sffamily\color{ink}Research draft}
+\fancyfoot[R]{\small\sffamily\thepage}
+\newcommand{\page}[2]{\clearpage\renewcommand{\topic}{#1}\section*{\color{ink}#2}}
+\newcommand{\lead}[1]{\par\noindent{\color{teal}\bfseries #1.}\enspace}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\AD}{\mathsf{AD}}
+\newcommand{\BP}{\mathsf{BP}}
+\newcommand{\UB}{\mathsf{UBP}}
+\newcommand{\CC}{\mathsf{CC}}
+\newcommand{\MC}{\mathsf{CMC}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\R}{\mathbb R}
+\newtheorem{lem}{Lemma}
+\newtheorem*{thm}{Theorem}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries\color{ink}Baire regularity, uniform boundedness\\[4pt]and countable choice\par}
+\end{center}
+\noindent
+Let $\BP$ mean that every subset of $2^\omega$ has the Baire property.
+Write $\CC$ for countable choice and $\UB$ for the uniform boundedness
+principle for arbitrary pointwise bounded families of bounded linear maps
+from a Banach space to a normed space.
+\begin{thm}
+In $\ZF+\BP$, the following assertions are equivalent.
+\begin{enumerate}
+\item $\CC$.
+\item $\UB$.
+\item Uniform boundedness for arbitrary families of scalar functionals
+on spaces $\ell^2(I)$.
+\item Uniform boundedness for sequences of maps $\ell^2(I)\to c_0(I)$.
+\end{enumerate}
+In particular, $\ZF+\AD$ proves $\UB\iff\CC$.
+\end{thm}
+
+\lead{The operator test}
+We use real scalars, with the same proof over the complex field.
+Let $(S_n)_{n\ge1}$ be any sequence of nonempty sets and
+$I=\coprod_{n\ge1}S_n$. Under either (3) or (4), there are an infinite
+$J\subseteq\mathbb N_{\ge1}$, a constant $C>0$, and nonempty finite sets
+\[
+                 F_n\subseteq S_n,\qquad |F_n|\le Cn^2
+                          \quad(n\in J).                         \tag{*}
+\]
+Indeed use the functionals $x\mapsto n x(n,s)$, $s\in S_n$, or the sequence
+of maps retaining only the $n$th block and multiplying by $n$, with the
+sup norm on the target. Each norm is $n$, by testing a single coordinate.
+Here squared norms are suprema of finite sums, and $c_0(I)$ consists of
+functions with finite positive absolute superlevel sets. Both spaces are
+complete in $\ZF$ by coordinatewise limits and the corresponding finite
+or uniform bounds.
+
+By contrapositive there is $x\in\ell^2(I)$ for which
+$n\sup_{s\in S_n}|x(n,s)|$ is unbounded. On the infinite set $J$ of
+indices where this exceeds one, take
+$F_n=\{s:|x(n,s)|>1/n\}$. Finite sums give (*) with $C=\|x\|_2^2$.
+This test is related to Fellhauer's partial asymptotic choice
+argument \cite[Theorem 3.3.8]{F}.
+
+\lead{First reduction}
+Applying (*) to $S_n=\prod_{k<n}X_k$ for nonempty $X_k$ gives $\MC$,
+countable multiple choice. For each $k$ project $F_n$ onto coordinate $k$
+at the least $n\in J$ with $n>k$. Thus if $\CC$ fails there is a sequence
+of nonempty finite sets without a choice function.
+\page{A meager ideal}{1. Positions determined by earlier enumerations}
+Fix such a sequence $(X_k)_{k<\omega}$ of finite sets, and let $E_k$
+be the finite nonempty set of bijections from the initial segment
+$|X_k|$ of $\omega$ onto $X_k$. Put $D_k=\prod_{j<k}E_j$, including
+$D_0=\{\varnothing\}$. Define
+\[
+ \I=\{A\subseteq\omega:\text{there exists a family }
+       (g_k:D_k\to E_k)_{k\in A}\}.
+\]
+The functions need to be defined on \emph{every} earlier enumeration
+history. The family may depend on $A$.
+
+\lead{Properness}
+All finite sets belong to $\I$ by finite choice. Restricting a family and
+combining two families, using the first one on the overlap, show that
+$\I$ is an ideal. If $\omega\in\I$, recursion
+$e_k=g_k((e_j)_{j<k})$ gives all enumerations, and $e_k(0)$ chooses from
+$X_k$, a contradiction.
+
+\begin{lem}
+There is a partition of $\omega$ into successive nonempty finite intervals
+$B_1,B_2,\ldots$ such that no member of $\I$ contains infinitely many
+whole intervals.
+\end{lem}
+\begin{proof}
+Identify $\I$ with a subset of Cantor space. By $\BP$ it has the Baire
+property. If nonmeager, it is comeager on a basic cylinder, hence comeager
+everywhere by invariance under finite changes. The bitwise complement
+homeomorphism would then give another comeager set disjoint from it,
+impossible. Baire category for Cantor space holds in $\ZF$ by choosing
+the first suitable finite extension at each step.
+
+For completeness we give the interval argument for meager ideals.
+Cover $\I$ by increasing closed nowhere dense sets $C_n$, $n\ge1$.
+Given a left endpoint $m$, find a single nonempty finite word $w$ such
+that $[s^\frown w]\cap C_n=\varnothing$ for every binary word $s$ of
+length $m$. Process the finitely many $s$ in order, extending the current
+word to avoid $C_n$ after each $s$. Earlier avoidances persist. Use the
+first suitable word in length-lexicographic order, so recursion needs
+no choice. Starting at zero, these successive words $w_n$ define the
+intervals $B_n$ of their lengths.
+
+If $A\in\I$ contains infinitely many $B_n$, define $A'\subseteq A$
+by copying $w_n$ on these whole intervals and putting zeros elsewhere.
+Then $A'$ misses every $C_n$ since the cover is increasing. But
+$A'\in\I$, a contradiction.
+\end{proof}
+
+\lead{Why use enumerations?}
+Given a history in $D_k$, each earlier $E_j$ can be ordered by encoding
+its elements as permutations of $|X_j|$ relative to the supplied enumeration.
+Consequently $D_k$ itself acquires a lexicographic order. This will let
+us specify a unique function on all histories, including ones lying
+outside a given finite tree.
+\page{Counting branches}{2. Exponential growth contradicts the operator test}
+Let $m_n$ be the right endpoint of $B_n$, so $[0,m_n)$ consists of the
+first $n$ intervals. Apply (*) to the finite sets $S_n=D_{m_n}$, obtaining
+$J,C,F_n$. Regard $F_n$ as the leaves of the finite tree of all their
+prefixes. For $k<m_n$, a node at level $k$ is a history of length $k$.
+Its children are its one-step extensions in that tree.
+
+\lead{The set of positions with a forced successor}
+Define $A$ to consist of the $k$ for which some $n\in J$ with $m_n>k$
+has a node at level $k$ with exactly one child. We claim $A\in\I$.
+For each $k\in A$ use the least such $n$. Given an arbitrary $d\in D_k$,
+use the order induced by $d$ as on the preceding page. Take the least
+node among all the single-child nodes at level $k$ in that tree, and
+return the last enumeration in its unique child. This defines $g_k(d)$
+simultaneously for all $k\in A$. The selected node may differ from $d$.
+We only need an element of $E_k$ as output.
+
+\lead{The count}
+Only finitely many intervals $B_j$ are contained in $A$, say $b$ of them.
+Fix $n\in J$. At least $n-b$ distinct positions $k<m_n$ are outside $A$.
+At each of these positions every node has at least two children in the
+tree of $F_n$. Indeed no node before the last level is terminal, and
+a single child would put $k$ in $A$. At all other steps the level size
+cannot decrease. Starting with one root gives
+\[
+                         2^{\,n-b}\le |F_n|\le C n^2.
+\]
+This is impossible on an infinite $J$. Hence $\CC$ holds.
+
+\lead{Converse}
+Assume $\CC$ and let $\mathcal T$ be a pointwise bounded family as in
+(2). The finite seminorm $p(x)=\sup_{T\in\mathcal T}\|Tx\|$ has closed
+sublevels (the empty family is trivial). If unbounded on the unit ball,
+choose unit vectors $x_n$ with $p(x_n)>n$. The closed span of this
+sequence is complete and has an enumerated dense set of rational or
+Gaussian rational combinations. Baire category on this subspace follows
+by recursively taking the first suitable closed ball with enumerated
+center and shrinking rational radius. Some sublevel has relative interior,
+so subtraction and scaling bound $p$ on the subspace's unit ball, a
+contradiction. This proves (2), which implies (3) and (4).
+Finally $\AD$ implies $\BP$. \hfill$\square$
+
+{\small\emph{Status.} Research argument developed with ChatGPT. It has not been peer reviewed.}
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{F} A. F. D. Fellhauer, \emph{On the relation of three theorems
+of analysis to the axiom of choice},
+\href{https://doi.org/10.4115/jla.2017.9.1}{J. Logic Anal. 9 (2017), paper 1}.
+\end{thebibliography}
+\endgroup
+\end{document}

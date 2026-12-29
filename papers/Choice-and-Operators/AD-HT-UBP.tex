@@ -1,0 +1,618 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt,headsep=17pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{18334C}
+\definecolor{teal}{HTML}{00675F}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Determinacy and Hellinger--Toeplitz without uniform boundedness}]{hyperref}
+\setlength{\parskip}{4pt}
+\linespread{1.055}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\topic}{Main result}
+\fancyhead[L]{\small\sffamily\color{ink}Determinacy and Hellinger--Toeplitz}
+\fancyhead[R]{\small\sffamily\color{teal}\topic}
+\fancyfoot[L]{\small\sffamily\color{ink}Research draft}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\page}[2]{\clearpage\renewcommand{\topic}{#1}\section*{\color{ink}#2}}
+\newcommand{\lead}[1]{\par\noindent{\color{teal}\bfseries #1.}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\OD}{\mathrm{OD}}
+\newcommand{\hod}{\mathrm{HOD}}
+\newcommand{\tc}{\mathrm{TC}}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\AD}{\mathsf{AD}}
+\newcommand{\DC}{\mathsf{DC}}
+\newcommand{\MC}{\mathsf{CMC}}
+\newcommand{\PC}{\mathsf{PC}(2)}
+\newcommand{\HT}{\mathsf{HT}}
+\newcommand{\con}{\mathrm{Con}}
+\newcommand{\N}{\mathbb N}
+\newtheorem{lem}{Lemma}
+\newtheorem*{thm}{Theorem}
+\raggedbottom
+\newcommand{\UB}{\mathsf{UBP}}
+\newcommand{\CC}{\mathsf{CC}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries\color{ink}Determinacy and Hellinger--Toeplitz\\[4pt]
+without uniform boundedness\par}
+\end{center}
+\noindent
+Write $\HT$ for boundedness of all everywhere-defined symmetric linear
+operators on Hilbert spaces, and $\UB$ for the uniform boundedness
+principle for pointwise bounded families of bounded linear operators on
+Banach spaces. Work over the real or complex scalars.
+\begin{thm}
+Relative to $\con(\ZF+\AD)$ there is a model of
+\[
+                     \ZF+\AD+\DC_{\R}+\HT+\neg\UB .
+\]
+In this model every linear map between Hilbert spaces is bounded.
+Nevertheless there is a set $I$ and an everywhere-defined unbounded
+linear map $\ell^2(I)\to c_0(I)$ which is the pointwise norm limit of
+a sequence of bounded finite-rank operators.
+\end{thm}
+
+\lead{Why there is a distinction}
+In the model we will have $I=\coprod_{n\ge1}A_n$ with $|A_n|=2^{n^2}$.
+For each $x\in\ell^2(I)$ we obtain
+\[
+              n\max_{s\in A_n}|x(n,s)|\longrightarrow 0.
+\]
+Thus $Tx(n,s)=nx(n,s)$ takes values in $c_0(I)$, and coordinate vectors
+show that it is unbounded. The estimate comes from the many repeated
+values of every individual vector in the model. It can depend on the vector.
+
+For maps between Hilbert spaces we prove that unboundedness would have
+a sequence of unit witnesses. Parseval's identity gives a suitable character
+on each of a sequence of finite groups. The key point is to reconstruct
+the corresponding signed averages \emph{as a sequence in the inner model}.
+Section 8 gives an explicit reconstruction from a single array of finite
+orbits. Determinacy then rules out those witnesses.
+
+\lead{Construction}
+The first forcing gives long labels without changing any set of reals.
+A second forcing adds graphs of increasing height with partially coherent
+involutions, inspired by Chen~\cite{Chen}. We keep selected arrays of
+vertex codes in a relative constructible universe. Moving fresh vertices
+in both forcings at once shows that this inner model has exactly the old
+sets of reals. The full extension is used only to make preliminary choices.
+
+This combines two earlier working arguments, one for preserving determinacy
+with countable multiple choice and one for separating $\HT$ from $\UB$.
+All needed constructions are given below. We use $\R=\omega^\omega$ for
+set theory and the usual coding of real and complex scalars by reals.
+\page{The ground model}{1. Labels without new sets of reals}
+Work in $V=L(\R)\models\ZF+\AD$, where $\R=\omega^\omega$ for set theory.
+Such a ground is obtained by passing to $L(\R)$ in any model of $\ZF+\AD$,
+since strategies are coded by reals. Kechris's theorem~\cite{K} gives $\DC$
+in $V$. Put $J=\hod^V$. We spell out the small forcing argument behind the
+use of HOD, compare \cite[Lemma 2.12 and Section 5]{IT}.
+
+\lead{A small outer model}
+In $J$ take the forcing $\B$ of ordinal codes for nonempty ordinal-definable
+sets $U\subseteq\R^m$, $m<\omega$, with the length recorded. A stronger
+condition has greater or equal length and projects into the weaker one.
+Use the canonical OD well-order of these sets in $V$ to enumerate them
+without repetition. The coded order is a set of pairs of ordinals definable
+from ordinals, hence belongs to $J$.
+
+In an auxiliary forcing extension of $V$ let $z$ be generic for finite
+sequences of ground reals ordered by end extension. Its range is $\R^V$.
+The codes whose sets contain the relevant initial segments of $z$ form a
+filter $H$ on $\B$, by intersection of cylinders. If $D\in J$ is dense,
+then for each $m$ the union of the projections to length $m$ of the members
+of $D$ of length $\ge m$ covers $\R^m$. Indeed its complement is OD in $V$
+and, if nonempty, would be a condition with no refinement in $D$. Thus it
+is dense for a finite sequence to extend to a member of $D$, so $H$ is
+$J$-generic. Codes for digit tests, indexed in $J$ by natural numbers,
+recover $z$ from $H$. Consequently $V\subseteq J[H]$, since $J[H]$ contains
+$\R^V$ as a set and the construction of $L(\R^V)$ is absolute. In $J[H]$
+the ground reals form a countable set.
+
+\lead{The label forcing}
+Choose in $J$ a regular uncountable cardinal $\kappa>|\B|^J$ and set
+\[
+ \PP=\bigl(\operatorname{Fn}((\N_{\ge1}\times\kappa)\times\kappa,2,
+                                  {<}\kappa)\bigr)^J
+\]
+ordered by extension. In $J[H]$, $\kappa$ is still regular and $\PP$ is
+$({<}\kappa)$-distributive by Easton's lemma, since $\B$ is $\kappa$-cc and
+$\PP$ is $({<}\kappa)$-closed in $J$.
+
+To see the distributivity directly, work in $J$ with a $\B$-name for a
+dense open subset of $\PP$ forced to be such below $b$. Given $e\in\PP$,
+enumerate the conditions below $b$. At each one choose a refinement in
+$\B$ forcing some further strengthening of the current $\PP$-condition to
+be in the named set. Keep the stronger $\PP$-condition, using closure
+at limits. A final lower bound is forced by $b$ to be in the set, by
+density of the refinements and openness. Repeat for fewer than $\kappa$
+names using regularity. All these choices take place in $J$.
+
+Hence $\kappa$ is regular in $V$ too.
+Every family in $V$ of dense open subsets of $\PP$ indexed by an ordinal
+below $\kappa$, or by $\R^V$, has dense intersection. This holds in $J[H]$
+and descends to $V$ because the conditions and the family are unchanged.
+
+Thus for $G\subseteq\PP$ generic over $V$, $V[G]$ adds no subset of $\R$
+and no sequence of length $<\kappa$ of ground elements. For the latter
+claim intersect the dense open sets deciding individual values below a
+condition forcing the range into a fixed ground set. For subsets use the
+sets deciding membership. In particular $\kappa$ stays regular. The rows
+$g_{n,\xi}=\{\eta:(\bigcup G)(n,\xi,\eta)=1\}$ are pairwise distinct
+by density.
+\page{The graph forcing}{2. Involutions on graphs of increasing height}
+\lead{Dependent choice after the first forcing}
+In $V[G]$, $\DC_{\R}$ holds by preservation of all sets of reals. Every
+nonempty set there is a surjective image of $\alpha\times\R$ for some
+ordinal $\alpha$. Indeed in $L(\R)$ this follows by unwinding the finite
+definitions over its levels. Apply it to the ground set of subnames of a
+name and evaluate those whose conditions belong to $G$, using any one
+element as a default. This yields $\DC$ in $V[G]$. For a serial relation,
+at each finite history take the least ordinal coordinate admitting some
+real coding a legal next point. The ordinal coordinates so far are determined
+by the real history. Apply $\DC_{\R}$ to the resulting legal finite real
+histories, coded by reals.
+
+\lead{Conditions}
+Define a ground preorder $\QQ$ on the vertices
+$(n,l,\xi)$ with $n\ge1$, $0\le l\le n$, $\xi<\kappa$. In component $n$
+mark $s_n=(n,n,0)$ and $t_n=(n,n,1)$. A condition $p$ consists of the
+following data.
+\begin{enumerate}
+\item Its vertex set $C_p$ contains every mark and has all indices $\xi$
+bounded below $\kappa$. Its bottom domain
+$B_p=\{(n,\xi):(n,0,\xi)\in C_p\}$ belongs to $J$.
+\item A simple graph on $C_p$ has edges only within components and between
+consecutive levels. Write $C_{p,n}$ for the vertices in component $n$.
+\item A level-preserving involutive graph automorphism $f_{p,n}$ of each
+component fixes every bottom vertex and preserves the marked pair setwise.
+It interchanges the marks for all but finitely many $n$. The least moved
+level $m_{p,n}$, taken as $n+1$ for the identity, tends to infinity with $n$.
+\end{enumerate}
+Write $q\le p$ if $q$ extends the graph of $p$ as an induced subgraph and
+\[
+                     f_{p,n}\subseteq f_{q,n}
+                  \quad\text{for all but finitely many }n. \tag{1}
+\]
+We keep all representatives of equivalent conditions. In particular changing
+finitely many involutions to the identity does not change the forcing strength.
+The condition on the marks alone with the swaps is a weakest condition.
+
+\lead{Why the exception in (1) matters}
+At a fixed component an extension can distinguish vertices that were formerly
+interchanged, by discarding its old involution. Globally the swaps still
+survive in the tail of each condition. We use the first fact for injective
+coding and the second to rule out infinite partial choice.
+
+\lead{Vertices and separation}
+One may add a specified vertex as an isolated point and take the identity
+in its component. For two distinct positive-level vertices on the same
+level of a component one may include both, then add a fresh vertex one
+level below adjacent to exactly one of them, again resetting the involution
+in that component. Finite additions at the bottom preserve membership of
+$B_p$ in $J$. These are dense requirements. In the generic graph every
+vertex occurs, and different vertices on the same positive level in a
+component have different neighborhoods on the level below.
+\page{Closure and genericity}{3. Countable closure and simultaneous supports}
+\begin{lem}
+The preorder $\QQ$ is countably closed in $V$ and in $V[G]$.
+\end{lem}
+\begin{proof}
+Take a descending sequence $(p_i)_{i\ge1}$ in $V$. Form the union graph $U$.
+All indices in it are bounded below $\kappa$ by regularity. Its bottom domain
+need not belong to $J$. Enlarge that domain to $\N_{\ge1}\times\gamma$ for
+a sufficiently large $\gamma<\kappa$, adding isolated vertices. Continue to
+denote this enlarged graph by $U$.
+
+Choose strictly increasing thresholds $M_j$ such that for $n\ge M_j$ the
+first $j$ involutions in component $n$ are nested, $f_{p_j,n}$ interchanges
+the marks, and $m_{p_j,n}\ge j+2$. This uses only finitely many eventual
+requirements at each $j$. For $M_j\le n<M_{j+1}$ start with
+$f=f_{p_j,n}$ on $C_{p_j,n}$ and write $m=m_{p_j,n}$.
+
+Extend $f$ by fixing every additional vertex of $U_n$ at levels $<m-1$.
+Such vertices cannot be adjacent to a moved vertex, so this is an involution
+on the induced graph on its enlarged domain $D$. To extend further,
+make a second copy of $U_n$ by mapping $D$ onto itself via this involution
+and every vertex $v$ outside $D$ to a fresh vertex $v'$ on its own level.
+Keep the union of the two edge sets, with no edges between the two parts
+off $D$. The graphs agree on $D$. Interchanging $v$ and $v'$ and acting
+on $D$ as prescribed gives an automorphism of order dividing two.
+No new bottom vertex is needed. The least moved level is at least $m-1$.
+
+The fresh indices can be chosen by shifting the old indices into a disjoint
+bounded interval of $\kappa$. For $n<M_1$ use the identity on $U_n$. These
+components together form a condition extending each $p_i$ by (1), since
+$j$ tends to infinity. The same closure holds in $V[G]$ as every countable
+sequence of elements of the ground preorder is in $V$.
+\end{proof}
+
+\lead{Why the height increases}
+Extending the involution to an arbitrary larger graph by this construction
+can cost one level of fixed vertices. The diagonal selection leaves enough
+fixed levels to protect the bottom throughout. A single global involution
+of the eventual graph fixing the bottom would fix every vertex, since the
+lower neighborhoods distinguish vertices.
+
+\lead{The full extension}
+Let $G\times F$ be $\PP\times\QQ$-generic over $V$ and put $W=V[G][F]$.
+By $\DC$ in $V[G]$ and countable closure, $\QQ$ adds no countable sequences
+of elements of any ground set of $V[G]$, and preserves $\DC$. For the
+latter, below a condition forcing a serial relation on a nonempty set, use
+$\DC$ on descending conditions with longer finite chains of witnessing
+subnames. A lower bound forces a whole chain. Thus $W$ has $\DC$ and
+every countable sequence in $W$ of elements of a fixed $V$-set lies in $V$.
+
+\lead{Common strengthening}
+Every sequence $(p_i)$ of members of $F$ in $W$ has a common strengthening
+in $F$. The sequence belongs to $V[G]$. In that model the conditions
+incompatible with some $p_i$ or stronger than all of them form a dense set:
+successively refine to be below $p_i$ whenever possible, stopping on
+incompatibility, and otherwise use countable closure. Genericity now gives
+the required member of $F$.
+\page{The flip group}{4. A filter of subspaces}
+Work in the original $V=L(\R)$. Partition
+the positive integers into successive intervals $B_n$ with $|B_n|=n^2$.
+Use $k$ to index individual graph components and $n$ to index blocks. Put
+\[
+       D_n=\F^{B_n},\qquad D=\bigoplus_{n\ge1}D_n .
+\]
+Call $H=\bigoplus_n H_n$ admissible if each $H_n$ is a linear subspace
+of $D_n$ and
+\[
+                  c_n(H):=\codim_{D_n} H_n=o(n^2).
+                  \tag{2}
+\]
+Finite intersections of admissible subgroups are admissible, as is the
+result of imposing $h(k)=0$ on finitely many pair indices. All such
+subgroups are infinite-dimensional.
+
+\begin{lem}\label{diag}
+Given admissible subgroups $H^i$ for $i\ge1$, there is an admissible $H$
+such that for each $i$, $H_n\subseteq H^i_n$ for all sufficiently large $n$.
+\end{lem}
+\begin{proof}
+Choose strictly increasing integers $M_j$ such that
+$\sum_{i\le j}c_n(H^i)\le n^2/j$ for $n\ge M_j$. On
+$M_j\le n<M_{j+1}$ take $H_n=\bigcap_{i\le j}H^i_n$ and below $M_1$
+take $H_n=D_n$. Subadditivity of codimension gives (2).
+\end{proof}
+
+\begin{lem}\label{thin}
+For an admissible $H$ and any sequence $\chi_i:H\to\{1,-1\}$ of
+characters there are strictly increasing $i_j$ and an admissible subgroup
+$K\le H$ with $\chi_{i_j}|_K=1$ for all $j$.
+\end{lem}
+\begin{proof}
+Construct nested infinite index sets $L_0\supseteq L_1\supseteq\cdots$,
+starting with all indices, so that $\chi_i|_{H_n}$ is constant as a function
+of $i\in L_n$. At step $n$ there are only finitely many restrictions, so
+an infinite class exists. Choose $i_j\in L_j$ increasingly. In block $n$
+the characters for $j\ge n$ have the same restriction and the preceding
+ones give at most $n-1$ further restrictions. Thus
+\[
+ K_n=\bigcap_{j\ge1}\ker(\chi_{i_j}|_{H_n}),\quad
+ K=\bigoplus_n K_n,\qquad c_n(K)\le c_n(H)+n .
+\]
+This is admissible, and every selected character is trivial on $K$ since
+each element has finite block support.
+\end{proof}
+
+\lead{Notation for the two indices}
+The component called $n$ in Sections 1--3 will henceforth be called $k$.
+Thus $f_{p,k}$ acts in graph $k$, and the marked vertices of that graph
+are $s_k,t_k$. The notation $B_p$ for the bottom domain of a condition
+is independent of the intervals $B_n$. All subspaces used below are
+blockwise direct sums. In particular one may set any finite number of
+whole blocks equal to zero while preserving (2).
+
+The group $D$ acts by interchanging two entries at each selected coordinate.
+For a vector of ordered pairs $z=((z_k^0,z_k^1))_{k\in B_n}$ and $h\in D_n$
+write $(h z)_k^b=z_k^{b+h(k)}$, where superscripts are added modulo two.
+The orbit $H_n z$ is the set of all these vectors for $h\in H_n$.
+\page{The inner model}{5. Keeping finite orbits of ordered lists}
+In $W$ let $E$ be the union of the generic graphs. For a vertex
+$v=(k,l,\xi)$ recursively put
+\[
+ x_{k,0,\xi}=(k,0,g_{k,\xi}),\qquad
+ x_v=(k,l,\{x_w:w\ E\ v,\ w\text{ on level }l-1\})\quad(l>0).
+\]
+These codes are injective by the separation properties of Sections 1--2.
+For a list $v$ of vertices write $X(v)=(x_{v(j)})_{j<\omega}$.
+
+For $p\in F$, an array $u=(u_k)$ of lists $u_k:\omega\to C_{p,k}$ and an
+admissible $L$, form
+\[
+ z(p,u)_n=\big((X(u_k),X(f_{p,k}\circ u_k))\big)_{k\in B_n},
+ \qquad a(p,u,L)_n=L_n z(p,u)_n .
+\]
+Let $\A$ consist of the sequences $a(p,u,L)$ for all these parameters,
+with $u,L$ taken in $V$. Put
+\[
+ P=(\{x_{s_k},x_{t_k}\})_{k\ge1},\qquad
+ D_*=\tc(\{\R,\A,P\}),\qquad N=L(D_*).
+\]
+The hierarchy starts with the transitive set $D_*$ and iterates definable
+subsets with unions at limits. It gives a transitive inner model of $\ZF$.
+Since the reals have not changed, $V=L(\R)\subseteq N\subseteq W$.
+
+\lead{Finite definitions}
+Every element of $N$ has a finite definition from ordinal and real data,
+$\R,\A,P$, and finitely many members of $\A$. Indeed any single list of
+codes appearing in an array can itself be extracted from a member of $\A$:
+use the desired list of vertices at that component, fill the remaining
+components with constant lists of marks and set the corresponding block
+of $L$ to zero. This gives a singleton entry. The lists are ground lists
+of vertices by Section 3. All individual vertex codes are obtained by
+constant lists. This covers the transitive closure, since the remaining
+objects use finite tuples, finite sets, ordinals and reals.
+
+Above the base, unwind definitions by induction over the hierarchy. Use
+finite trees of formulas with level ordinals, evaluating each node by
+satisfaction over a set $L_\alpha(D_*)$. The elementary decoding operations
+at the leaves are also allowed. Evaluation is uniform and absolute between
+$N$ and $W$ on valid inputs, since these levels are the same sets.
+
+\lead{Joint symmetry}
+Permute bottom rows within components by a permutation in $J$, acting on
+both forcings. At positive levels allow arbitrary ground permutations
+preserving components, levels and marked pairs setwise. Transport the
+graphs and conjugate the involutions. Canonical names transform by
+$x_v\mapsto x_{\pi v}$ and $a(p,u,L)\mapsto a(\pi p,\pi u,L)$.
+Here the expression for an array uses just the specified lists and vertex
+names. Its inclusion in $\A$ is paired with the condition $(1_{\PP},p)$.
+Thus $\A,P$ and the hierarchy are invariant as forcing expressions.
+
+\lead{What the parameters expose}
+A whole sequence of ordered representatives of an array is not supplied
+to $N$. At a single block the representatives are elements of $N$ by
+transitivity. The argument in Section 8 will make its choices only on
+finitely many blocks for each index and will prove independence of these
+choices before assembling the sequence.
+\page{Preservation and the pairs}{6. Preservation of determinacy}
+\begin{lem}
+$\mathcal P(\R)^N=\mathcal P(\R)^V$. In particular $N$ satisfies $\AD$
+and $\DC_{\R}$.
+\end{lem}
+\begin{proof}
+Fix $Y\subseteq\R$ in $N$ and a code as in Section 5 with the finitely
+many array parameters $a(p_i,u^i,L^i)$. Fix $(d,p)\in G\times F$ with $p$
+stronger than all $p_i$ and forcing that the code evaluates to a subset of
+$\R$ (strengthen the product condition if necessary). Write $\dot Y$ for
+this evaluation. Any permitted permutation fixing the vertices of $C_p$
+pointwise preserves the expression for $\dot Y$ since it fixes every
+$p_i,u^i$ and preserves $\A,P$.
+
+For $r\in\R$, suppose $(e,q),(e',q')\le(d,p)$ give opposite decisions
+on $r\in\dot Y$ and $e,e'$ are compatible in $\PP$. We show this is
+impossible. Move the bottom rows of $e$ and $B_q$ outside $B_p$ away
+from those of $e'$ and $B_{q'}$, fixing $B_p$ pointwise. Explicitly bound
+all indices by $\gamma<\kappa$ and, in each component, interchange $\xi$
+with $\gamma+\xi$ for $\xi<\gamma$ with $(k,\xi)\notin B_p$. This permutation
+belongs to $J$ because $B_p\in J$. At every positive level similarly move
+all vertices of $q$ outside $C_p$ away from $q'$, using a sufficiently
+large bound and fixing $C_p$. Call the combined permutation $\pi$.
+
+Now $\pi e,e'$ are compatible, and $\pi q,q'$ meet exactly on $C_p$.
+Take the union graph with no cross edges. Outside finitely many components
+the two involutions extend $f_{p,k}$, so they agree on the intersection
+and their union is an involutive automorphism. On the exceptions take the
+identity. The least moved levels still tend to infinity, the bottom domain
+is in $J$, and (1) gives a common extension. This contradicts the two
+decisions by the symmetry lemma.
+
+Consequently in $V[G]$ we recover $Y$ as the set of $r$ for which there
+exist $e\in G$ and $q\in\QQ$ with $(e,q)\le(d,p)$ forcing $r\in\dot Y$.
+The truth lemma gives one inclusion. For the other, an actual negative
+decision would have first coordinate compatible with $e$. Section 1
+now gives $Y\in V$. Both stated axioms transfer since strategies and
+countable real sequences are coded by reals.
+\end{proof}
+
+\lead{Flips below a fixed condition}
+For $p\in F$ and $h\in D$ let $\pi_h$ act on $C_{p,k}$ by $f_{p,k}^{h(k)}$
+and be the identity elsewhere. This ground permutation fixes every bottom
+vertex and the condition $p$, hence fixes $(d,p)$ for every $d$. The
+permutations form a group action. For any finite list of parameters
+$a(p_r,u^r,L^r)$ with $p\le p_r$ there is an admissible $H$ such that all
+$\pi_h$ for $h\in H$ preserve these array expressions. Intersect the $L^r$
+and zero the finitely many blocks where (1) fails for some $r$. In each
+other block the permutation exchanges the ordered lists precisely according
+to $h$, leaving the orbit unchanged. We may also zero every block where
+some mark fails to be swapped by its involution. These are statements
+about the action on names and forced equalities, with no assumption that
+there is a nontrivial automorphism of the evaluated universe.
+\page{Simultaneous reconstruction}{7. Recovering a sequence of signed averages}
+Let $T:X\to Y$ be a linear map of Hilbert spaces in $N$, assumed unbounded
+there. The structures and the map have fixed finite definitions as in
+Section 5. In $W$, using $\DC$, take unit vectors $v_i$ with
+$\|Tv_i\|>i$ and finite definitions for them. Choices of codes can be
+restricted to sets by minimizing their ranks first. No completeness of the
+spaces in $W$ is needed.
+
+List the array slots of all vector definitions as
+$a^r=a(p_r,u^r,L^r)$, $r\ge1$, padding if needed. Record also the
+finitely many slots of the fixed problem data separately. The syntax,
+ordinal and real parameters, slot assignments and all the triples of
+ground data form ground sequences by Section 3. For ordinal parameters
+use an ordinal bound on their range. By the truth lemma and the common
+strengthening property choose $(d,p)\in G\times F$ with $p$ below all
+the listed graph conditions, including those of the fixed data, forcing
+validity of the definitions and all the unit and norm assertions at once.
+Here the sequence of definitions is a ground recipe using vertex names,
+so these assertions form a single forcing statement.
+
+\lead{Finite groups for individual witnesses}
+Use Lemma~\ref{diag} on the $L^r$ and intersect the result with the
+admissible subgroup from Section 6 fixing the problem data. Denote this
+group by $H$. For the finitely many slots $r$ used by $v_i$, let $E_i$
+be the union of the exceptional blocks where $H_n\not\le L^r_n$ or
+$f_{p,k}$ fails to extend $f_{p_r,k}$ for some $k\in B_n$. Thus $E_i$
+is finite. Put
+\[
+                 Q_i=\bigoplus_{n\in E_i}H_n,\qquad
+                 \mathrm{pr}_i:H\to Q_i .
+\]
+For $a\in Q_i$ let $U_i(a)$ be the evaluation in $W$ of the definition
+of $v_i$ after translating all its vertex names by $\pi_a$. The permutation
+fixes $(d,p)$ and the fixed data. Hence
+\[
+                 \|U_i(a)\|=1,\qquad \|TU_i(a)\|>i .               \tag{3}
+\]
+For arbitrary $h\in H$ translation gives $U_i(\mathrm{pr}_i h)$, since
+outside $E_i$ each array entry is preserved.
+
+\lead{Selecting a character}
+For $\lambda:Q_i\to\{\pm1\}$ a character put
+$V_i(\lambda)=|Q_i|^{-1}\sum_{a\in Q_i}\lambda(a)U_i(a)$.
+Character orthogonality and linearity give
+\[
+ \sum_\lambda\|V_i(\lambda)\|^2=1,\qquad
+ \sum_\lambda\|TV_i(\lambda)\|^2
+      =|Q_i|^{-1}\sum_{a\in Q_i}\|TU_i(a)\|^2>i^2.
+\]
+Indeed the sum of $\lambda(a)\lambda(b)$ over the characters is $|Q_i|$
+for $a=b$ and zero otherwise. Choose $\lambda_i$ with
+$\|TV_i(\lambda_i)\|>i\|V_i(\lambda_i)\|$. These characters form a
+ground sequence because the groups are finite ground groups.
+
+\page{Descent to the inner model}{8. Why the entire subsequence belongs to $N$}
+Apply Lemma~\ref{thin} in $V$ to $\lambda_i\circ\mathrm{pr}_i$.
+It gives indices $i_j$ and an admissible $K\le H$ with
+\[
+                 \lambda_{i_j}(\mathrm{pr}_{i_j} h)=1
+                            \quad(h\in K).
+\]
+We claim that $(V_{i_j}(\lambda_{i_j}))_{j\ge1}$ belongs to $N$.
+The difficulty is that the orientation of the arrays used in (3) was
+initially specified outside $N$.
+
+\lead{One array for all the lists}
+Using a fixed coding of triples $(r,b,l)$, with $b=0,1$ and $l<\omega$,
+form a single ground list at each component,
+\[
+ w_k(r,b,l)= f_{p_r,k}^{\,b}(u^r_k(l)).
+\]
+All its vertices are in $C_{p,k}$. Let $a^*=a(p,w,K)\in\A$. For one
+block $n$, a member $z\in a^*_n$ is an ordered pair of lists at each
+$k\in B_n$. Write $z_k^0,z_k^1$ for these lists. For $a\in H_n$ define
+the following entry using only this member and the indicated ground data:
+\[
+ R_{r,n}(z,a)=L^r_n\cdot
+ \left(\left(
+    (z_k^{a(k)}(r,0,l))_{l<\omega},
+    (z_k^{a(k)}(r,1,l))_{l<\omega}
+       \right)\right)_{k\in B_n}.
+\]
+If $z=h_n z(p,w)_n$ with $h_n\in K_n$, this is exactly the entry of
+$a^r$ after moving every vertex there by $f_{p,k}^{a(k)+h_n(k)}$.
+Both slots were stored explicitly, so the formula works even when
+$f_{p,k}$ does not extend $f_{p_r,k}$.
+
+\lead{Decoding in $N$}
+Fix $i=i_j$. Outside $E_i$, for every slot used by $v_i$, the value
+$R_{r,n}(z,0)$ is independent of $z$ and equals the original entry.
+Take this unique value at each such $n$. On the finitely many blocks of
+$E_i$, try every tuple of representatives $z_n\in a^*_n$. For each
+$a\in Q_i$ use $R_{r,n}(z_n,a_n)$ on these blocks and evaluate the
+definition of $v_i$ with the resulting arrays. This procedure is internal
+to $N$, using one tuple consistently across all slots and all $a$.
+
+To check its value in $W$, write the chosen representatives as translates
+by $h_n\in K_n$ and extend by zero elsewhere to $h\in K$. The resulting
+table is $a\mapsto U_i(a+\mathrm{pr}_i h)$. Its $\lambda_i$-weighted
+average equals $V_i(\lambda_i)$ by translation of the summation variable.
+Every tuple therefore gives the same answer. All operations are absolute
+by Section 5. Unique evaluation and Replacement in $N$ prove the claim,
+without choosing representatives simultaneously for infinitely many blocks.
+
+\lead{The invariance calculation}
+More explicitly, with $t=\mathrm{pr}_i h$ the average computed from such
+a tuple is
+\[
+ \frac1{|Q_i|}\sum_{a\in Q_i}\lambda_i(a)U_i(a+t)
+  =\lambda_i(t)\frac1{|Q_i|}\sum_{b\in Q_i}\lambda_i(b)U_i(b)
+  =V_i(\lambda_i).
+\]
+The reconstruction uses $a^*$ and the ground data for the instructions,
+including $(E_i)$ and the characters. The ground vertex indices alone
+do not specify their evaluated codes in $N$. It is the two stored slots
+of $w_k$ that make both evaluations available in the displayed rule.
+\page{The two operator principles}{9. Automatic continuity and the counterexample}
+\lead{Hilbert spaces}
+In $N$, normalizing the nonzero vectors of Section 8 yields unit vectors
+$y_j$ with $\|Ty_j\|>j$. This is impossible under $\AD$. Indeed, using
+least indices in this sequence and scaling, obtain $b_m$ with
+$\|b_m\|\le2^{-m}$ and $\|Tb_m\|>m$. On Cantor space put
+\[
+       s(z)=\sum_{m\ge1}z_m b_m,\qquad
+       C_l=\{z:\|Ts(z)\|\le l\}\quad(l\ge1).
+\]
+The sum converges in the domain. The sets $C_l$ cover Cantor space and
+have the Baire property by determinacy. Some $C_l$ is comeager on a
+nonempty basic cylinder. Here countable choice for reals, available by
+Section 6, suffices to collect the real codes for countable covers by
+closed nowhere dense sets. Flip one bit beyond the cylinder prefix at
+$m>2l$. The cylinder meets both $C_l$ and its flipped copy simultaneously
+by Baire category, giving $\|Tb_m\|\le 2l$, a contradiction. Thus every
+such $T$ is bounded and in particular $N\models\HT$.
+
+\lead{A Banach target}
+In $N$ take $A_n=\prod_{k\in B_n}P_k$ and $I=\coprod_{n\ge1} A_n$.
+Fix $x\in\ell^2(I)$, with its finite definition. In $W$ use $s_k^0=s_k$,
+$s_k^1=t_k$ to express its coordinates by
+\[
+ r(n,b)=x(n,a_{n,b}),\qquad
+ a_{n,b}=(x_{s_k^{b(k)}})_{k\in B_n},\qquad b\in D_n .
+\]
+The scalar array $r$ lies in $V$ by Section 3. Fix a product condition
+$(d,p)$ in the generic filter forcing all these equalities with the ground
+array, with $p$ below the graph conditions used in the definition of $x$.
+Take the admissible $H$ from Section 6 for those data, zeroing also the
+blocks where a mark is not swapped. For $h\in H_n$, the permutation
+$\pi_h$ fixes the condition and the definition of $x$ and takes the name
+for $a_{n,b}$ to that for $a_{n,b+h}$. Hence $r(n,b)=r(n,b+h)$.
+Every value occurs at least $2^{\dim H_n}$ times, so
+\[
+       n\max_{s\in A_n}|x(n,s)|
+           \le n\,2^{-\dim H_n/2}\|x\|_2\longrightarrow0,
+           \qquad \dim H_n=n^2-o(n^2).
+\]
+The assertion about finite maxima is absolute back to $N$.
+Use the supremum of finite squared sums for $\ell^2(I)$ and the sup norm
+on functions with finite positive absolute superlevel sets for $c_0(I)$.
+Both are complete by coordinatewise limits and the corresponding finite
+or uniform bounds. Thus $Sx(n,s)=nx(n,s)$ lies in $c_0(I)$. Its truncations
+to the first $m$ blocks have finite rank and norm $m$ by testing coordinate
+vectors. They converge pointwise in norm to $S$, proving both that
+$S$ is unbounded and that $\UB$ fails. \hfill$\square$
+\par\smallskip
+{\small\emph{Status.} This is a proposed proof developed in a discussion
+with ChatGPT. It has not been peer reviewed.}
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\bibitem{Chen} J. Z. Chen, \emph{Ground model definability without choice},
+\href{https://arxiv.org/abs/2612.23234}{arXiv:2612.23234}.
+\bibitem{IT} D. Ikegami and N. Trang, \emph{Preservation of AD via forcings},
+\href{https://arxiv.org/abs/2304.00449}{arXiv:2304.00449}.
+\bibitem{K} A. S. Kechris, \emph{The axiom of determinacy implies dependent
+choices in $L(\R)$}, \href{https://doi.org/10.2307/2274099}{J. Symbolic Logic
+49 (1984), 161--173}.
+\end{thebibliography}
+\endgroup
+\end{document}

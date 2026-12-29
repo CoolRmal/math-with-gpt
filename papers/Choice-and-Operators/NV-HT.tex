@@ -1,0 +1,126 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt,headsep=17pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{18334C}
+\definecolor{teal}{HTML}{00675F}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Hellinger--Toeplitz without a Vitali selector}]{hyperref}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\linespread{1.06}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\topic}{The selector}
+\fancyhead[L]{\small\sffamily\color{ink}Automatic continuity without a Vitali selector}
+\fancyhead[R]{\small\sffamily\color{teal}\topic}
+\fancyfoot[L]{\small\sffamily\color{ink}Research draft}
+\fancyfoot[R]{\small\sffamily\thepage}
+\newcommand{\page}[2]{\clearpage\renewcommand{\topic}{#1}\section*{\color{ink}#2}}
+\newcommand{\lead}[1]{\par\noindent{\color{teal}\bfseries #1.}\enspace}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\AD}{\mathsf{AD}}
+\newcommand{\BP}{\mathsf{BP}}
+\newcommand{\UB}{\mathsf{UBP}}
+\newcommand{\CC}{\mathsf{CC}}
+\newcommand{\MC}{\mathsf{CMC}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\R}{\mathbb R}
+\newtheorem{lem}{Lemma}
+\newtheorem*{thm}{Theorem}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries\color{ink}Hellinger--Toeplitz without a Vitali selector\par}
+\end{center}
+\noindent
+Write $\mathsf{NV}$ for the assertion that there is no transversal for
+$\R/\mathbb Q$, i.e., no set meeting each rational translation class in
+exactly one real. Let $\mathsf{HT}$ assert boundedness of every everywhere-defined
+symmetric linear operator on every Hilbert space. Write $\mathsf{HAT}$ for
+boundedness of every everywhere-defined linear map between any two Hilbert
+spaces over the same field. We allow real and complex spaces.
+\begin{thm}
+\[
+ \boxed{\ZF+\mathsf{NV}\ \vdash\ \mathsf{HT}\ \Longleftrightarrow\ \mathsf{HAT}.}
+\]
+Neither countable choice nor dependent choice is assumed.
+\end{thm}
+
+\begin{lem}
+In $\ZF+\mathsf{NV}$ every linear map $T:X\to Y$ from a Banach space
+to a normed space takes bounded sequences to bounded sequences.
+\end{lem}
+\begin{proof}
+Suppose a bounded sequence has unbounded image. Scale the whole sequence
+into the unit ball. For $n\ge2$ successively choose $u_n$ by taking
+$2^{-n}/n$ times the first term of the scaled sequence making
+\[
+ \|Tu_n\|>n+\sum_{k=2}^{n-1}(k-1)\|Tu_k\|.
+\]
+This recursion uses only least natural numbers. For $0\le t<1$ put
+\[
+ d_n(t)=\lfloor n!t\rfloor-n\lfloor(n-1)!t\rfloor,\qquad
+ F(t)=\sum_{n\ge2}d_n(t)u_n,\qquad p(t)=\|T(F(t))\|.
+\]
+The digits range from $0$ to $n-1$, so the series converges in $X$.
+They determine $t$ since their factorial sum through $n$ is
+$\lfloor n!t\rfloor/n!$. When $s-t$ is rational, the digits eventually
+agree because $(n-1)!(s-t)$ is eventually integral. For distinct such
+$s,t$ let $m$ be the last different digit. The difference $F(s)-F(t)$
+is a finite sum, so linearity and the displayed inequality give
+\[
+             p(s)+p(t)\ge\|T(F(s)-F(t))\|>m .
+\]
+On each rational class in $[0,1)$ the set where $p\le j$ is finite for
+every positive integer $j$. Indeed any two of its members agree at
+all indices $\ge2j$, leaving only finitely many possible prefixes.
+Use the least $j$ giving a nonempty such set, then its least real.
+This rule defines a transversal, since every class meets $[0,1)$.
+\end{proof}
+\page{The Hilbert space argument}{How symmetry supplies the witnesses}
+\begin{lem}
+In $\ZF+\mathsf{HT}$, every unbounded linear map $T:H\to K$ between
+Hilbert spaces has a sequence of unit vectors with unbounded image.
+\end{lem}
+\begin{proof}
+First let $(H_n)_{n\ge1}$ be any sequence of nonzero Hilbert spaces.
+There are unit vectors in $H_n$ simultaneously for an infinite set of
+indices. Otherwise every vector in the Hilbert direct sum has finite
+block support, since one can normalize all its nonzero components.
+Then $(x_n)\mapsto(nx_n)$ would be everywhere defined, symmetric and
+unbounded. The direct sum is complete in $\ZF$ by taking componentwise
+limits and passing the Cauchy bounds through each finite sum.
+
+For any nonempty sets $A_n$, apply this fact to
+$\ell^2(\prod_{k=1}^n A_k)$, with squared norms defined by suprema of
+finite sums. These spaces are complete by the same argument. For each
+obtained unit vector take the finite nonempty set of coordinates whose
+modulus exceeds half its sup norm. For each $k$, project the tuples at
+the least available index $n\ge k$ onto coordinate $k$. This gives
+simultaneously a nonempty finite subset of every $A_k$.
+
+Apply this conclusion to $A_n=\{x:\|x\|=1,\ \|Tx\|>n\}$, obtaining
+finite nonempty $F_n\subseteq A_n$. Put $W_n=\operatorname{span} F_n$
+and $S_n=T|_{W_n}:W_n\to T[W_n]$. The top eigenspace $E_n$ of
+$S_n^*S_n$ is nonzero and canonically determined. Its eigenvalue is
+$\|S_n\|^2>n^2$. This uses finite-dimensional linear algebra separately
+for each $n$, without choosing bases simultaneously. Every unit vector
+in $E_n$ therefore has image norm greater than $n$. Apply the first
+paragraph to $(E_n)$ and list the resulting vectors in increasing index
+order.
+\end{proof}
+
+\lead{Proof of the theorem}
+An unbounded map as in the second lemma would contradict the first lemma.
+The converse follows by taking the same domain and target and restricting
+to symmetric operators. \hfill$\square$
+
+\lead{Scope}
+The first lemma uses completeness only in the domain. The second uses both
+inner products to find a subspace on which every unit vector is a witness.
+The hypothesis $\mathsf{HT}$ is global, since the proof applies it to
+auxiliary direct sums.
+
+\medskip
+\noindent\small\emph{Research draft developed with ChatGPT. Not peer reviewed.}
+\end{document}

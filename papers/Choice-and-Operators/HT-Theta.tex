@@ -1,0 +1,223 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.02in,headheight=15pt,headsep=21pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{162C44}
+\definecolor{teal}{HTML}{006C68}
+\definecolor{slate}{HTML}{52687C}
+\usepackage[pdfencoding=auto,colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Hellinger-Toeplitz and the cofinality of Theta}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{slate}FUNCTIONAL ANALYSIS AND DETERMINACY}
+\fancyhead[R]{\sffamily\small\color{teal}Research note}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Hellinger--Toeplitz and the cofinality of $\Theta$}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.04}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2.5pt}
+\setlist{nosep,leftmargin=1.8em}
+\raggedbottom
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.9ex \@plus -1ex \@minus -.2ex}{1.3ex \@plus .2ex}{\normalfont\Large\bfseries\color{ink}}}
+\makeatother
+\newtheoremstyle{proofnote}{8pt}{6pt}{\itshape}{}{\sffamily\bfseries\color{teal}}{.}{.55em}{}
+\theoremstyle{proofnote}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prr}{\mathcal P(\R)}
+\newcommand{\N}{\omega}
+\newcommand{\HT}{\mathsf{HT}}
+\newcommand{\AD}{\mathsf{AD}}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\AC}{\mathsf{AC}_{\omega}}
+\newcommand{\DC}{\mathsf{DC}}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\wg}{\leq_{\mathrm W}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\hh}[1]{\smallskip\par\noindent{\color{teal}\sffamily\bfseries #1}\enspace}
+\begin{document}
+\noindent{\color{ink}\LARGE\bfseries Hellinger--Toeplitz and the cofinality of $\Theta$}\par
+\medskip
+\noindent
+Write $\HT(H)$ for the assertion that every linear $T:H\to H$ defined on all of $H$ and satisfying $\ip{Tx}y=\ip{x}{Ty}$ for all $x,y$ is bounded. The field can be real or complex. We work in $\ZF$, adding determinacy only where stated. We use Baire space $\omega^\omega$ as the set of reals $\R$ for coding. Write $\AC(I)$ for choice from a sequence of nonempty subsets of $I$, and let
+\[
+  \Theta=\min\{\alpha>0:\text{there is no surjection }\R\to\alpha\}.
+\]
+\section{Two consequences of determinacy}
+\begin{thm}\label{main}
+Assume $\AD$ and put $H_*=\ell^2(\Prr)$. The following are equivalent.
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item $\cf(\Theta)>\omega$.
+\item $\AC(\Prr)$.
+\item $\HT(H_*)$.
+\item Every linear map from $H_*$ to any normed space is bounded.
+\end{enumerate}
+In fact, \textnormal{(iii)} implies \textnormal{(i)} in $\ZF$ alone. If $\cf(\Theta)=\omega$, a positive diagonal operator witnesses failure of \textnormal{(iii)}.
+\end{thm}
+\begin{thm}\label{global}
+Under $\AD$, Hellinger--Toeplitz for all Hilbert spaces is equivalent to boundedness of every everywhere-defined linear map between Hilbert spaces.
+\end{thm}
+\noindent
+The first result concerns one fixed space. The second quantifies over arbitrary Hilbert spaces, with no size or basis hypothesis. Only ordinary determinacy for integer games is needed in these results. We do not assume $\DC_{\R}$.
+
+\hh{Choice-free conventions.}
+For any set $I$, the squared norm on $\ell^2(I)$ is the supremum of finite sums of squared moduli. This space is complete even for Cauchy filters. Take the unique coordinate limits, pass to the limit in the norm estimates on each finite set of coordinates, and then take the supremum. Explicitly, on a filter member of diameter at most $\varepsilon$, every point is within $\varepsilon$ of the coordinate limit in this norm. This also puts the limit in $\ell^2(I)$. The same argument applies to Hilbert sums of finite-dimensional spaces.
+
+\hh{Outline.}
+Sections 2 and 3 prove Theorem~\ref{main}. Section 4 proves Theorem~\ref{global}. Section 5 records a choice characterization in $\ZF$ and the relative consistency consequences.
+\newpage
+\section{From cofinality to automatic continuity}
+Under $\AD$ we have $\AC(\R)$. For nonempty $E_n\subseteq\R$, player I names $n$ at the first move and II wins by writing an element of $E_n$. Player I cannot win. Playing II's winning strategy against $(n,0,0,\ldots)$ supplies the choices. We also use the Baire property of all sets of reals and Wadge's lemma \cite{Larson}. The latter says that for $A,B\subseteq\R$, either $A\wg B$ or $\R\setminus B\wg A$, where $A\wg B$ means $A=f^{-1}(B)$ for a continuous $f$.
+
+\begin{lem}\label{bound}
+Under $\AD$, if $\cf(\Theta)>\omega$ then $\AC(\Prr)$ holds.
+\end{lem}
+\begin{proof}
+Regard binary relations on $\R$ as subsets of $\R$ by interleaving digits. For $A\subseteq\R$ put
+\[
+ d(A)=\sup\{\operatorname{lh}(P)+1 :
+ P\text{ is a prewellordering of }\R,\ 
+ P\wg A\text{ or }P\wg \R\setminus A\}.
+\]
+Length is the order type of the well-ordered quotient. This is a variant of the parameter $\delta_A$ in \cite[\S6]{Larson}. We need no well-foundedness of Wadge degrees.
+
+We have $d(A)<\Theta$. Indeed, continuous maps have real codes. One real can therefore specify the reduction, the sign, and either a point whose rank is to be returned or a request for the length itself. These values cover $d(A)$, with zero as default when $d(A)>0$. Also $d$ is complement-invariant and monotone for $\wg$. Its values are cofinal in $\Theta$, since every $0<\alpha<\Theta$ is the length of a prewellordering obtained from a surjection onto $\alpha$. Here $\Theta$ is a limit ordinal since a surjection onto a nonzero ordinal gives one onto its successor.
+
+Given nonempty $\mathcal A_n\subseteq\Prr$, put $\beta_n=\min d[\mathcal A_n]$. Take one $B$ with $d(B)>\sup_n\beta_n$. Every $A\in\mathcal A_n$ with $d(A)=\beta_n$ satisfies $A\wg B$ by Wadge's lemma. Thus the sets of real codes for continuous $f$ with $f^{-1}(B)\in\mathcal A_n$ are nonempty. Apply $\AC(\R)$ to the codes.
+\end{proof}
+
+\begin{lem}\label{flip}
+Under $\AD$, every linear map $T$ from a Banach space to a normed space takes bounded sequences to bounded sequences.
+\end{lem}
+\begin{proof}
+Otherwise, by taking first suitable indices and rescaling, obtain $\|u_n\|\leq 2^{-n}$ and $\|Tu_n\|>n$. Put $s(z)=\sum_n z(n)u_n$ for $z\in 2^\omega$. The sets
+\[
+                     C_m=\{z:\|T s(z)\|\leq m\}
+\]
+cover Cantor space and have the Baire property. Some $C_m$ is comeager in a basic cylinder. Flip a bit $n>2m$ beyond its defining prefix. Both $z$ and its flip belong to $C_m$ for some $z$ in the cylinder, so $\|Tu_n\|\leq2m$, a contradiction. Countably many meager exceptions can be combined by $\AC(\R)$, using real codes for meagerness witnesses.
+\end{proof}
+\newpage
+\section{The diagonal obstruction}
+\hh{Completion of the positive direction.}
+Let $I=\Prr$. Finite vectors in $\ell^2(I)$ with rational coefficients (rational real and imaginary parts in the complex case) form a dense set $D$. This follows by first taking a finite sum sufficiently close to the squared norm and then approximating its finitely many coefficients. There is a surjection $I\to D$ by coding finite lists. A sequence of elements of $I$ also has a single code in $I$, using the identification $\omega\times\R\cong\R$.
+
+By Lemma~\ref{bound}, when $\cf(\Theta)>\omega$ under $\AD$, each point admits a sequence of approximations from $D$ with codes in $I$. Decoding and taking limits, with zero as default, gives a surjection $I\to H_*$. If a linear map on $H_*$ were unbounded, $\AC(I)$ applied to preimages would give unit vectors $x_n$ with $\|Tx_n\|>n$, contrary to Lemma~\ref{flip}. The same proof works for any Banach space with a dense subset that is a surjective image of $I$. This proves (i) $\Rightarrow$ (ii) $\Rightarrow$ (iv) $\Rightarrow$ (iii) of Theorem~\ref{main}.
+
+\begin{prop}[$\ZF$]\label{diagonal}
+If $\cf(\Theta)=\omega$, there is an everywhere-defined unbounded positive symmetric operator on $H_*$.
+\end{prop}
+\begin{proof}
+Fix a strictly increasing sequence $0<\alpha_n\nearrow\Theta$. In $I$, let $B_n$ consist of the codes for all prewellorderings of $\R$ of length $\alpha_n$, using the fixed pairing of reals. The $B_n$ are nonempty and pairwise disjoint. Each $P\in B_n$ comes with its canonical quotient rank map $\rho_P:\R\to\alpha_n$.
+
+We claim that each $x\in H_*$ is nonzero on only finitely many of the blocks $B_n$. Otherwise let $J\subseteq\omega$ be the infinite set of occupied blocks. For each $n\in J$ the set
+\[
+          F_n=\{P\in B_n: |x(P)|=\max_{Q\in B_n}|x(Q)|\}
+\]
+is nonempty and finite. Indeed any positive coordinate gives a positive threshold attained or exceeded at only finitely many coordinates.
+
+For $n\in J$, $r\in\R$, $k\in\omega$, return the $k$th smallest distinct ordinal in
+\[
+                         \{\rho_P(r):P\in F_n\},
+\]
+returning zero when absent or when $n\notin J$. This defines a surjection $\omega\times\R\times\omega\to\Theta$, since for each $n\in J$ its range contains every ordinal below $\alpha_n$. This contradicts the definition of $\Theta$.
+
+Now multiply by $n+1$ on $B_n$ and by zero elsewhere. The claim makes the formula well-defined on all of $H_*$. The resulting operator is positive and symmetric, and the coordinate vectors in each nonempty $B_n$ rule out any finite bound.
+\end{proof}
+\newpage
+\section{Removing symmetry on arbitrary Hilbert spaces}
+We prove Theorem~\ref{global}. First we record two consequences in $\ZF$ of Hellinger--Toeplitz for all Hilbert spaces. They allow us to work with a finite family of witnesses at a time, even in spaces with no given basis. The diagonal method is related to \cite[\S8.5.4]{BFK}.
+
+\begin{lem}\label{finite}
+Assume $\HT(H)$ holds for all Hilbert spaces. Then both assertions hold.
+\begin{enumerate}[label=\textnormal{(\alph*)}]
+\item For each sequence of nonempty sets $A_n$, there are finite nonempty $F_n\subseteq A_n$ for all $n$ \textup{(countable multiple choice)}.
+\item For each sequence of nonzero finite-dimensional Hilbert spaces $V_n$, there exist an infinite $J\subseteq\omega$ and unit vectors $u_n\in V_n$ for $n\in J$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+For (a), use the Hilbert space $\ell^2(\bigsqcup_n B_n)$, where $B_n=\prod_{i\le n}A_i$. Some vector must be nonzero on infinitely many blocks. Otherwise multiplication by $n+1$ on each block is everywhere defined, symmetric and unbounded. Take the finite nonempty sets of maximum-modulus coordinates in the occupied blocks, as in Proposition~\ref{diagonal}. For each $i$, project the set from the first occupied block $n\geq i$ onto coordinate $i$.
+
+For (b), use the Hilbert direct sum $\bigoplus_n V_n$. Again a vector must have infinitely many nonzero components, since otherwise the same diagonal operator would contradict the hypothesis. Normalize its nonzero components.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{global}]
+Suppose $\HT$ holds for all Hilbert spaces and $T:H\to K$ is an unbounded linear map between Hilbert spaces. By Lemma~\ref{finite}(a), for each $n$ we have a finite nonempty set $F_n$ of unit vectors satisfying $\|Tx\|>n$ for all $x\in F_n$. Put
+\[
+       W_n=\operatorname{span}F_n,\qquad S_n=T\upharpoonright W_n: W_n\longrightarrow T[W_n].
+\]
+Both spaces in this restriction are finite-dimensional. Let $V_n$ be the eigenspace of $S_n^*S_n$ for its largest eigenvalue $\lambda_n$. This subspace is uniquely specified. Finite-dimensional spectral theory gives
+\[
+      \lambda_n=\|S_n\|^2>n^2,\qquad
+      \|Tu\|=\sqrt{\lambda_n}\,\|u\|\quad(u\in V_n).
+\]
+No bases or eigenvectors have been chosen across the sequence.
+
+Lemma~\ref{finite}(b) now supplies unit vectors in $V_n$ on an infinite set of indices. Listing the indices in increasing order contradicts Lemma~\ref{flip}. The converse is immediate by taking $H=K$ and restricting to symmetric operators.
+\end{proof}
+\newpage
+\section{Choice strength and consistency}
+There is an exact characterization of the fixed-space assertion even before adding determinacy.
+
+\begin{prop}[$\ZF$]\label{fixed}
+For $I=\R$ and for $I=\Prr$ one has
+\[
+                     \HT(\ell^2(I))\quad\Longleftrightarrow\quad\AC(I).
+\]
+\end{prop}
+\begin{proof}
+Assume $\AC(I)$. As in Section 3, finite rational vectors and sequences of their codes can be coded in $I$, and $\AC(I)$ gives a surjection $I\to\ell^2(I)$ by approximation. If a symmetric $T$ were unbounded, choose $u_n$ with $\|u_n\|\le 2^{-n}$ and $\|Tu_n\|>n$. Use the construction of Lemma~\ref{flip}. This time the $C_m$ are closed, because for every $v$,
+\[
+                 \|Tv\|=\sup_{\|y\|\leq1}|\ip{v}{Ty}|
+\]
+by symmetry, and $s$ is continuous. A countable closed cover of Cantor space has a member with nonempty interior in $\ZF$ alone. Otherwise recursively extend the current finite string by the first longer string whose cylinder misses the next closed set. Flipping a sufficiently late bit in the interior gives the same contradiction.
+
+For the converse, each of our two sets $I$ admits a fixed injection from the set of tagged finite tuples of elements of $I$ into $I$. For $\Prr$, use separate sections for the entries and one more section for the length. Given nonempty $A_n\subseteq I$, code $B_n=\prod_{i\le n}A_i$ as disjoint blocks in $I$. By the diagonal argument some $x\in\ell^2(I)$ is nonzero on infinitely many of these blocks. The sets
+\[
+                     E_j=\{i\in I:|x(i)|\geq 1/(j+1)\}
+\]
+are finite and cover its support.
+
+For $I=\R$, order each $E_j$ lexicographically in Baire space. For each $n$, use the least $j$ for which $E_j$ meets a block $B_k$ with $k\geq n$, take the first such tuple in $E_j$, and output its $n$th entry. This proves $\AC(\R)$.
+
+For $I=\Prr$, the assumed assertion already gives $\HT(\ell^2(\R))$ by embedding the coordinates as singletons and extending each operator by zero on the other coordinates. Thus $\AC(\R)$ holds. For each $j$ there is a finite tuple of reals distinguishing all members of $E_j$ by membership, since it suffices to separate finitely many pairs. Choose these tuples simultaneously by $\AC(\R)$, using real codes. Order each $E_j$ by the resulting distinct binary strings. The same first-tuple prescription gives a choice sequence in $I$.
+\end{proof}
+\newpage
+\hh{Consequences for determinacy models.}
+\begin{cor}\label{models}
+The following statements hold.
+\begin{enumerate}[label=\textnormal{(\alph*)}]
+\item Under $\AD$, $\HT(\ell^2(\R))$ holds. In fact every linear map from this space to a normed space is bounded.
+\item Relative to the consistency of $\ZF+\AD_{\R}$, it is consistent with $\ZF+\AD_{\R}+\DC_{\R}$ that $\HT(\ell^2(\Prr))$ fails.
+\item Under $\AD+V=L(\Prr)$, the following are equivalent.
+\[
+   \HT(H_*)\quad\Longleftrightarrow\quad
+   \HT\text{ for all Hilbert spaces}\quad\Longleftrightarrow\quad
+   \AC\quad\Longleftrightarrow\quad\cf(\Theta)>\omega .
+\]
+Here $\AC$ with no argument is countable choice for arbitrary sets. If $\DC_{\R}$ is also assumed, these are equivalent to full dependent choice $\DC$.
+\end{enumerate}
+\end{cor}
+\begin{proof}
+For (a), use $\AC(\R)$ and the argument of Section 3 with real codes. For (b), Solovay's consistency result cited in \cite[proof of Theorem 1.6]{TW} allows $\cf(\Theta)=\omega$ under real determinacy. Real determinacy implies $\DC_{\R}$ by uniformization. Proposition~\ref{diagonal} applies.
+
+For (c), in $L(\Prr)$ any set is covered by a well-ordered family of images of $\Prr$ (allowing partial maps). Indeed each object has a definition over a level of the hierarchy with finitely many ordinal parameters and parameters from the transitive closure of $\{\Prr\}$. This follows inductively by substituting earlier definitions. Finite tuples of sets of reals and reals can be coded by a single set of reals. For a sequence of nonempty sets, take the least definition index whose image meets each set, then use $\AC(\Prr)$ on the remaining codes. This proves full countable choice. With $\AC$ the closed-set argument of Proposition~\ref{fixed} applies on every Hilbert space. For the last assertion use Solovay's theorem as recorded in \cite[\S2.2.2]{CK}, and the fact that $\DC$ implies $\AC$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\small
+\bibitem{BFK} B. Blackadar, I. Farah and A. Karagila,
+\href{https://www.uni-muenster.de/FB10/mjm/acc/mjm-FarahBK.pdf}{\emph{Hilbert spaces without the Countable Axiom of Choice}}, \S8.5.4.
+\bibitem{CK} A. E. Caicedo and R. Ketchersid,
+\href{https://andrescaicedo.wordpress.com/wp-content/uploads/2009/12/adcf-final.pdf}{\emph{A trichotomy theorem in natural models of $\AD^+$}}, \S2.2.2.
+\bibitem{Larson} P. B. Larson,
+\href{https://paulblarson.github.io/Tutorial_AD_plus.pdf}{\emph{An introduction to $\AD^+$}}, Theorem 2.1 and \S6.
+\bibitem{TW} N. Trang and T. M. Wilson,
+\href{https://sites.cos.unt.edu/~ntrang/SpctPR.pdf}{\emph{Determinacy from strong compactness of $\omega_1$}}, proof of Theorem 1.6.
+\end{thebibliography}
+\end{document}
+

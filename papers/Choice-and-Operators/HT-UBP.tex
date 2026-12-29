@@ -1,0 +1,512 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt,headsep=17pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{18334C}
+\definecolor{teal}{HTML}{00675F}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Hellinger--Toeplitz without uniform boundedness}]{hyperref}
+\setlength{\parskip}{4pt}
+\linespread{1.09}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\topic}{Main result}
+\fancyhead[L]{\small\sffamily\color{ink}Hellinger--Toeplitz without uniform boundedness}
+\fancyhead[R]{\small\sffamily\color{teal}\topic}
+\fancyfoot[L]{\small\sffamily\color{ink}Research draft}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\page}[2]{\clearpage\renewcommand{\topic}{#1}\section*{\color{ink}#2}}
+\newcommand{\lead}[1]{\par\noindent{\color{teal}\bfseries #1.}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\OD}{\mathrm{OD}}
+\newcommand{\hod}{\mathrm{HOD}}
+\newcommand{\tc}{\mathrm{TC}}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\AD}{\mathsf{AD}}
+\newcommand{\DC}{\mathsf{DC}}
+\newcommand{\MC}{\mathsf{CMC}}
+\newcommand{\PC}{\mathsf{PC}(2)}
+\newcommand{\HT}{\mathsf{HT}}
+\newcommand{\con}{\mathrm{Con}}
+\newcommand{\N}{\mathbb N}
+\newtheorem{lem}{Lemma}
+\newtheorem*{thm}{Theorem}
+\raggedbottom
+\newcommand{\UB}{\mathsf{UBP}}
+\newcommand{\CC}{\mathsf{CC}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Hellinger--Toeplitz without uniform boundedness\par}
+\vspace{6pt}
+{\small\color{teal}A symmetric model of pure ZF}
+\end{center}
+
+\noindent
+Let $\HT$ assert that every everywhere-defined symmetric linear operator
+on a real or complex Hilbert space is bounded. Let $\UB$ assert that
+every pointwise bounded family of bounded linear maps from a Banach space
+to a normed space has uniformly bounded norms. In $\ZF$, $\UB$ implies
+$\HT$: for symmetric $T$ apply $\UB$ to the functionals $x\mapsto
+\langle x,Ty\rangle$, with $\|y\|\le1$ and the inner product linear in the
+first variable. Their pointwise supremum in modulus equals $\|Tx\|$.
+
+\begin{thm}
+$\con(\ZF)$ implies $\con(\ZF+\HT+\neg\UB)$. In the model there is a
+disjoint union $I=\coprod_{n\ge1} A_n$ of nonempty finite sets such that
+\[
+       \forall x\in\ell^2(I)\qquad n\max_{s\in A_n}|x(n,s)|\longrightarrow0.
+       \tag{1}
+\]
+Thus $\UB$ fails for a family of scalar functionals on a Hilbert space,
+and also for a sequence of finite-rank maps $\ell^2(I)\to c_0(I)$.
+\end{thm}
+
+\lead{Scope}
+The family in the theorem can also be taken to consist of commuting
+positive rank-one operators on a single Hilbert space. Section 7 proves
+that for \emph{sequences} between Hilbert spaces, uniform boundedness
+is equivalent to $\HT$ in $\ZF$.
+
+\lead{Idea}
+We partition a countable list of pairs into blocks of $n^2$ pairs each.
+In block $n$ we permit supports which impose $o(n^2)$ linear constraints
+on the swaps. The set $A_n$ consists of the ways of orienting all pairs in
+that block. Every vector has many equal coordinates, giving (1).
+In contrast, a single Walsh character imposes just one constraint per
+block. Parseval's identity allows us to retain a character with large
+norm ratio. A subsequence of such characters costs at most $n$ constraints
+in block $n$. This produces the witnesses needed for $\HT$.
+
+\begin{lem}\label{seq}
+In $\ZF$, a finite seminorm $p$ with closed sublevel sets on a Banach space
+is bounded on each bounded sequence.
+\end{lem}
+\begin{proof}
+The closed linear span of the sequence has an enumerated dense set of
+finite rational (or Gaussian rational) combinations. The Baire argument
+on this complete subspace uses no choice. If the closed sets $\{p\le m\}$
+all had empty relative interior, recursively take the first closed ball with
+center in the enumeration and positive rational radius $\le2^{-m}$ inside
+the preceding open ball and avoiding the $m$th set. Begin with the whole
+subspace. The centers converge to a point missing the cover. Hence some
+sublevel contains a relative ball, and subtraction gives a bound near zero.
+\end{proof}
+For symmetric $T$, the formula above shows $p(x)=\|Tx\|$ has closed
+sublevels. Thus it suffices to put a sequence of unit witnesses for
+unboundedness inside the model.
+\page{The flip group}{1. Two facts about subspaces of the flip group}
+Work over a ground model $V$ of $\mathsf{ZFC}+\mathsf{CH}$. Partition
+the positive integers into successive intervals $B_n$ with $|B_n|=n^2$.
+Use $k$ to index individual pairs and $n$ to index blocks. Put
+\[
+       D_n=\F^{B_n},\qquad D=\bigoplus_{n\ge1}D_n .
+\]
+Call $H=\bigoplus_n H_n$ admissible if each $H_n$ is a linear subspace
+of $D_n$ and
+\[
+                  c_n(H):=\codim_{D_n} H_n=o(n^2).
+                  \tag{2}
+\]
+Finite intersections of admissible subgroups are admissible, as is the
+result of imposing $h(k)=0$ on finitely many pair indices. All such
+subgroups are infinite-dimensional.
+
+\begin{lem}\label{diag}
+Given admissible subgroups $H^i$ for $i\ge1$, there is an admissible $H$
+such that for each $i$, $H_n\subseteq H^i_n$ for all sufficiently large $n$.
+\end{lem}
+\begin{proof}
+Choose strictly increasing integers $M_j$ such that
+$\sum_{i\le j}c_n(H^i)\le n^2/j$ for $n\ge M_j$. On
+$M_j\le n<M_{j+1}$ take $H_n=\bigcap_{i\le j}H^i_n$ and below $M_1$
+take $H_n=D_n$. Subadditivity of codimension gives (2).
+\end{proof}
+
+\begin{lem}\label{thin}
+For an admissible $H$ and any sequence $\chi_i:H\to\{1,-1\}$ of
+characters there are strictly increasing $i_j$ and an admissible subgroup
+$K\le H$ with $\chi_{i_j}|_K=1$ for all $j$.
+\end{lem}
+\begin{proof}
+Construct nested infinite index sets $L_0\supseteq L_1\supseteq\cdots$,
+starting with all indices, so that $\chi_i|_{H_n}$ is constant as a function
+of $i\in L_n$. At step $n$ there are only finitely many restrictions, so
+an infinite class exists. Choose $i_j\in L_j$ increasingly. In block $n$
+the characters for $j\ge n$ have the same restriction and the preceding
+ones give at most $n-1$ further restrictions. Thus
+\[
+ K_n=\bigcap_{j\ge1}\ker(\chi_{i_j}|_{H_n}),\quad
+ K=\bigoplus_n K_n,\qquad c_n(K)\le c_n(H)+n .
+\]
+This is admissible, and every selected character is trivial on $K$ since
+each element has finite block support.
+\end{proof}
+
+\lead{A comparison}
+The restriction to a subsequence is essential. Enumerate the coordinate
+characters $h\mapsto(-1)^{h(k)}$ of $D$. Their common kernel is zero.
+In contrast, taking one such character in each block leaves a subspace
+of codimension only one in every block. Lemma~\ref{thin} works also for
+characters involving many coordinates at once.
+
+\lead{Use in the model}
+Lemma~\ref{diag} will ensure that a common subgroup has a finite orbit
+on each of countably many names. The orbit sizes may grow arbitrarily.
+Lemma~\ref{thin} will stabilize one signed sum per selected orbit. Both
+steps take place in $V$. They use no choice principle in the final model.
+\page{Coding by pure sets}{2. Graphs with coherent partial involutions}
+We implement the flips in pure set theory. We adapt Chen's construction
+of coherent partial isomorphisms \cite[Section 5.3, Lemma 5.3]{C}, requiring
+involutions on the specified domains. This part of the construction is
+shared with the earlier working note \emph{Countable choice, multiple
+choice and the uniform boundedness principle}. We give the details so that
+no result from that note is required.
+
+\lead{Homogeneous graphs}
+Let $\Omega=\omega_1^V$. For each $k\ge1$ use a disjoint graph $R_k$
+on levels $0,\ldots,k$, each indexed by $\Omega$. Edges occur only between
+consecutive levels. On any level require $\Omega$ realizations of every
+pattern of adjacency and nonadjacency to countably many vertices on the
+neighboring levels. By CH there are only $\Omega$ requirements even after
+repeating each $\Omega$ times. At each stage take a vertex on the desired
+level not yet involved in any decision, realize the requirement, and at
+the end declare all undecided pairs nonedges. A back-and-forth of length
+$\Omega$ now extends any countable level-preserving partial isomorphism
+to a level-preserving automorphism, since each intermediate map is countable.
+Choose two distinct top vertices $s_k,t_k$.
+
+\begin{lem}\label{coherent}
+There are countable sets $C_{\delta,k}\subseteq R_k$ for $\delta<\Omega$
+and level-preserving involutive automorphisms $f_{\delta,k}$ of the induced
+graphs, allowing the identity, with the following properties.
+\begin{enumerate}
+\item $C_{\delta,k}$ contains both marks, all vertices indexed below $\delta$,
+and every $C_{\xi,k}$ for $\xi<\delta$.
+\item $f_{\delta,k}$ fixes the bottom of its domain pointwise. For fixed
+$\delta$ it swaps the marks for all but finitely many $k$.
+\item For each $\xi<\delta$, $f_{\xi,k}\subseteq f_{\delta,k}$ for all but
+finitely many $k$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Write $m(f)$ for the least level moved, or $k+1$ for the identity. Require
+also $m(f_{\delta,k})\to\infty$ with $k$ at each stage. A partial involution
+with $m=m(f)\ge2$ can be enlarged to cover a countable list at a cost of
+at most one level. First fix all requested new vertices below level $m-1$,
+which cannot be adjacent to any moved vertex. For each remaining requested
+$v$ outside the current domain take a fresh $v'$ at its level with
+$v'\sim f(w)$ iff $v\sim w$ for every current $w$ on neighboring levels.
+Swap $v,v'$. This works by involutivity and absence of same-level edges.
+
+Start with the marks and their swap. At successors apply the enlargement
+to the required vertices, taking the identity on the required domain in
+the finitely many cases where $m<2$ or the marks were not swapped.
+At a nonzero limit let $\delta_j\uparrow\delta$. Choose increasing thresholds
+$M_j$ so that for $k\ge M_j$ the first $j$ maps along this sequence are
+nested and the last swaps the marks with $m\ge j+2$. On
+$[M_j,M_{j+1})$ enlarge that last map to cover all required vertices,
+including all earlier domains. Below $M_1$ take identities. Eventual
+extension along the cofinal sequence implies eventual extension of every
+earlier map by transitivity.
+\end{proof}
+\page{The symmetric system}{3. The forcing and its supports}
+Let $B$ be the disjoint union of the bottom levels. Force with
+$\PP=\operatorname{Fn}(B\times\Omega,2,{<}\Omega)$, the countable partial
+functions ordered by extension. This is countably closed by unions. In
+particular, successively deciding values and taking a lower bound shows
+that forcing adds no countable sequence of elements of any fixed ground set.
+
+Let $\Gamma$ be the group of level-preserving automorphisms acting separately
+on the $R_k$, preserving their marked pairs setwise and acting identically
+on all but finitely many components. They act on $\PP$ by permuting rows.
+The action is faithful because different vertices on each positive level
+have different neighborhoods on the level below. Let $\rho:\Gamma\to D$
+record the swaps of marked pairs.
+
+\lead{Basic subgroups}
+Write $E_\delta$ for the finite set of $k$ where $f_{\delta,k}$ does
+not swap the marks. For an admissible $H$ vanishing on $E_\delta$, put
+\[
+ S(\delta,H)=\{\pi\in\Gamma:h=\rho(\pi)\in H,\quad
+    \pi|_{C_{\delta,k}}=f_{\delta,k}^{\,h(k)}\text{ for every }k\}.
+\]
+This is a subgroup by involutivity. It maps onto $H$, since $h$ has
+finite support and each prescribed swap extends by homogeneity.
+
+These subgroups form a base for a normal filter. To refine finitely many
+of them, increase $\delta$, intersect their subspaces, and impose zeros on
+$E_\delta$ and all exceptional indices in the finitely many comparisons
+of Lemma~\ref{coherent}. To refine $\pi S(\xi,H)\pi^{-1}$ choose
+$\delta>\xi$ large enough that $C_{\delta,k}$ contains $\pi C_{\xi,k}$
+for every $k$, using countability. Restrict $H$ by zeros on the finitely
+many components affected by $\pi$, on $E_\delta$, and on the exceptions to
+eventual extension. The new group fixes $\pi C_{\xi,k}$ pointwise on the
+affected components, and conjugation preserves $\rho$ since $D$ is abelian.
+Every forcing condition is fixed by some basic group: increase $\delta$
+to cover all its bottom rows.
+
+\lead{The inner model}
+For generic $G$ take $M=\{\tau^G:\tau\in\HS\}$, where $\HS$ consists of
+names fixed by some basic group with the same property recursively for all
+constituent names. The symmetry lemma and the symmetric extension theorem
+\cite[Lemma 2.1 and Theorem 2.2]{K} give
+\[
+ V\subseteq M\subseteq V[G],\quad M\models\ZF,\qquad
+ q\Vdash\varphi(\tau)\ \Longrightarrow\ \pi q\Vdash\varphi(\pi\tau).
+\]
+Here forcing is ordinary forcing, with tuples of names allowed.
+
+\lead{The pairs}
+For a bottom vertex $v$ take the generic row $x_v\subseteq\Omega$.
+For a higher vertex put $x_v=\{x_w:w\sim v\text{ one level below}\}$.
+The canonical names satisfy $\pi\dot x_v=\dot x_{\pi v}$. They are
+hereditarily symmetric by increasing $\delta$ to cover $v$ and imposing
+zero on its component. Distinct bottom rows are separated by density,
+and distinct vertices on a given level in a component give distinct sets
+by induction. The sequence $P_k=\{x_{s_k},x_{t_k}\}$ has an invariant name
+and belongs to $M$.
+\page{Finite orbits}{4. Descending signed sums to the model}
+\begin{lem}\label{orbits}
+Given a ground sequence $(\tau_i)_{i\ge1}$ of hereditarily symmetric names,
+there is a basic $S=S(\delta,H)$ and, for each $i$, a finite-codimensional
+subspace $N_i\le H$ such that
+\[
+                  \pi\in S,\quad \rho(\pi)\in N_i
+                  \quad\Longrightarrow\quad \pi\tau_i=\tau_i .
+\]
+The group $S$ may also be required to fix a prescribed condition and any
+finite list of symmetric names.
+\end{lem}
+\begin{proof}
+In $V$ take supports $S(\delta_i,H^i)$ for $\tau_i$, and a basic group
+$S(\xi,L)$ fixing the extra data. Choose $\delta$ larger than all these
+ordinals. Use Lemma~\ref{diag} to obtain $H$ eventually contained blockwise
+in each $H^i$. Intersect it with $L$ and impose finitely many coordinate
+zeros so that $S(\delta,H)\le S(\xi,L)$, as in Section 3. Set
+\[
+ N_i=\{h\in H\cap H^i: h(k)=0\text{ whenever }
+                    f_{\delta_i,k}\not\subseteq f_{\delta,k}\}.
+\]
+Eventual block inclusion and Lemma~\ref{coherent} give finite codimension.
+For any lift in $S$ of $h\in N_i$, the prescribed restrictions agree with
+the requirements for $S(\delta_i,H^i)$, using domain inclusion even on
+components with $h(k)=0$.
+\end{proof}
+
+Put $Q_i=H/N_i$. For $a\in Q_i$ let $\sigma_i(a)$ be the translate of
+$\tau_i$ by any member of $S$ whose image in $Q_i$ is $a$. This is a
+well-defined name. For $\pi\in S$, writing $[\cdot]_i$ for the quotient map, we have
+\[
+               \pi\sigma_i(a)=\sigma_i(a+[\rho(\pi)]_i).             \tag{3}
+\]
+Let $u_i(a)=\sigma_i(a)^G$. Suppose these values belong to a vector
+space $X$ in $M$ over $\R$ or $\mathbb C$.
+
+\lead{Signed sums}
+For any ground sequence of characters $\lambda_i:Q_i\to\{1,-1\}$, apply
+Lemma~\ref{thin} to their pullbacks to $H$. For the resulting $i_j,K$ we claim
+\[
+ \left(\frac1{|Q_{i_j}|}\sum_{a\in Q_{i_j}}
+             \lambda_{i_j}(a)u_{i_j}(a)\right)_{j\ge1}\in M.       \tag{4}
+\]
+For $i=i_j$ use the name for the finite set of all tuples
+\[
+    \big(\check{\lambda_i(e(l))},\sigma_i(e(l))\big)_{l<|Q_i|},
+       \qquad e:\{0,\ldots,|Q_i|-1\}\longrightarrow Q_i
+                   \text{ bijective}.
+\]
+Use canonical tuple and set names with the top condition. By (3) each
+$\pi\in S(\delta,K)$ translates $e$ by a fixed element of $\ker\lambda_i$,
+so it permutes the tuples. The name for the entire sequence of finite sets
+is fixed by this one basic group and is hereditarily symmetric by normality
+and finite intersections. In $M$ each tuple in a given set gives the
+same signed average. Replacement gives (4). Keeping tuples preserves
+multiplicities when different names have the same value.
+\page{The positive assertion}{5. Why Hellinger--Toeplitz holds}
+\begin{lem}\label{witness}
+In $M$, if $T:X\to Y$ is an unbounded linear map between Hilbert spaces,
+there is a sequence of unit vectors $z_j\in X$ with $\|Tz_j\|>j$.
+\end{lem}
+\begin{proof}
+Work first in $V[G]$. The vector spaces, scalar field, operations and
+norms of $M$ are unchanged as sets, and the inner product identities
+still hold. We will only need finite sums in this outer model. Choose
+$x_i$ in the unit sphere $U$ of $X$ with $\|Tx_i\|>i$. For a fixed
+hereditarily symmetric name $\dot U$ for the sphere choose constituent
+names $\tau_i$ with $\tau_i^G=x_i$, using a pair in $\dot U$ whose
+condition is in $G$. The $\tau_i$ all belong to one ground set, so their
+sequence belongs to $V$ by countable closure.
+
+Using the ordinary name for this sequence of values and fixed hereditarily
+symmetric names for the problem data, the truth lemma supplies one $q\in G$
+forcing the indicated membership and inequalities for all $i$ at once.
+Apply Lemma~\ref{orbits} fixing $q$ and these data, including $T,U$ and
+the norm of $Y$. The symmetry lemma now gives, for every $a\in Q_i$,
+\[
+                      \|u_i(a)\|=1,\qquad \|Tu_i(a)\|>i.          \tag{5}
+\]
+There is no need for a group action on the evaluated spaces.
+
+For every character $\lambda$ of the finite elementary abelian $2$-group
+$Q_i$ put
+\[
+        v_{i,\lambda}=|Q_i|^{-1}\sum_{a\in Q_i}\lambda(a)u_i(a).
+\]
+Expanding inner products and using
+$\sum_\lambda\lambda(a)\lambda(b)=|Q_i|\mathbf1_{a=b}$ gives
+\[
+ \sum_\lambda\|v_{i,\lambda}\|^2=1,\qquad
+ \sum_\lambda\|Tv_{i,\lambda}\|^2
+       =|Q_i|^{-1}\sum_{a\in Q_i}\|Tu_i(a)\|^2>i^2 .
+\]
+Thus some character $\lambda_i$ gives
+$\|Tv_{i,\lambda_i}\|>i\|v_{i,\lambda_i}\|$, in particular $v_{i,\lambda_i}\ne0$.
+Choose one for each $i$ in $V[G]$. Each character belongs to a ground
+finite set and the sequence is in $V$, again by countable closure. Indeed the disjoint
+union of the character groups is a countable ground set.
+
+By (4) we have $(v_{i_j,\lambda_{i_j}})_j\in M$. Normalize its terms
+in $M$ to get $z_j$. Then $\|Tz_j\|>i_j\ge j$.
+\end{proof}
+
+\lead{Where the choices occur}
+The original sequence of witnesses and the sequence of individually
+chosen orderings of the orbits need not belong to $M$. The latter orderings
+are used only through the sets of all orderings in Section 4. Even the
+strict inequalities in (5) use just the one condition $q$ and its fixed
+problem data, not any invariance of the evaluated norm under translations.
+
+\lead{Conclusion}
+For a symmetric operator $T:X\to X$ in $M$, the seminorm $x\mapsto\|Tx\|$
+has closed sublevel sets. If $T$ were unbounded, Lemma~\ref{witness} would
+contradict Lemma~\ref{seq} inside $M$. Thus $M\models\HT$.
+
+The Hilbert identity on both sides of (5) is important. For a general
+normed target a large value on every vector of an orbit need not survive
+in any one Fourier component in the same ratio.
+\page{The counterexample}{6. Why uniform boundedness fails}
+In $M$ form the finite sets
+\[
+            A_n=\prod_{k\in B_n}P_k,\qquad
+            I=\coprod_{n\ge1}A_n,\qquad X=\ell^2(I).
+\]
+Each $A_n$ has $2^{n^2}$ elements by finite choice. We take squared norms
+as suprema of finite sums. The space $X$ is Hilbert in $\ZF$: coordinatewise
+limits of a Cauchy sequence satisfy the same Cauchy bounds on each finite
+set and hence in norm. The standard coordinate vectors form an orthonormal
+basis, since finite truncations approximate each vector.
+
+\lead{The repetitions of a coordinate}
+Fix $x\in X$ in $M$ and take a hereditarily symmetric name $\dot x$.
+In $V[G]$ write $s_k^0=s_k,\ s_k^1=t_k$ and for $b\in D_n$ put
+\[
+             a_{n,b}=(x_{s_k^{b(k)}})_{k\in B_n}.
+\]
+This labels $A_n$ by $D_n$ in the outer model. The array of scalars
+$r(n,b)=x(n,a_{n,b})$ is in $V$: its index set is countable in $V$ and
+the forcing adds no countable sequences of ground elements, in particular
+no reals. Using the ordinary names for the $a_{n,b}$, a single $q\in G$
+forces all these equalities with the ground array $\check r$.
+
+Choose a basic $S(\delta,H)$ fixing both $q$ and $\dot x$. For each
+$h\in H_n$, viewed as supported on block $n$, a lift in $S(\delta,H)$
+sends $\dot a_{n,b}$ to $\dot a_{n,b+h}$. Applying symmetry to the forced
+equalities shows that $r(n,b)=r(n,b+h)$. Every value thus occurs at least
+$2^{\dim H_n}$ times in block $n$. Therefore
+\[
+  n\max_{s\in A_n}|x(n,s)|
+       \le n\,2^{-\dim H_n/2}\|x\|_2\longrightarrow0 ,
+       \qquad \dim H_n=n^2-o(n^2).
+\]
+The convergence in (1) is absolute back to $M$, since it concerns the same
+finite maxima and the same natural numbers and reals.
+
+\lead{Three forms of the failure}
+The functionals $x\mapsto n x(n,s)$, $(n,s)\in I$, are pointwise bounded
+by (1), yet each has norm $n$ by testing its coordinate vector. Likewise
+$x\mapsto n x(n,s)e_{(n,s)}$ gives a pointwise bounded family of commuting
+positive rank-one operators on $X$ with unbounded norms. These families
+are indexed by $I$, with no simultaneous enumeration assumed.
+
+There is also an ordinary sequence $T_n:X\to c_0(I)$ given by retaining
+block $n$, multiplying by $n$, and setting all other coordinates to zero.
+Here $c_0(I)$ consists of functions whose positive absolute superlevel
+sets are finite, with the sup norm. It is complete by uniform convergence.
+The same block construction, using a different
+pair of norms, occurs in Fellhauer's implication from $\UB$ to a weak
+choice principle for finite sets \cite[Theorem 3.3.8]{F}.
+Each $T_n$ has finite rank, $\|T_n\|=n$, and $\|T_nx\|_\infty\to0$ for
+every $x$. This proves $\neg\UB$ in $M$. The constructible universe supplies
+the required ground theory relative to $\con(\ZF)$, completing the relative
+consistency proof. \hfill$\square$
+\page{A distinction in ZF}{7. Sequences between Hilbert spaces}
+The two failures in Section 6 have different features. The positive
+rank-one operators form a family indexed by $I$. The sequence $T_n$
+has a general Banach target. The following shows why both restrictions
+cannot be removed at once.
+
+\begin{thm}
+In $\ZF$, $\HT$ is equivalent to uniform boundedness for \emph{sequences}
+of bounded operators between Hilbert spaces. Both are equivalent to
+the assertion that for every sequence of nonzero Hilbert spaces one
+can simultaneously choose unit vectors on some infinite set of indices.
+\end{thm}
+\begin{proof}
+Assume either operator principle. For nonzero spaces $H_i$ form
+$H=(\bigoplus_i H_i)_2$, complete by the finite-sum argument of Section 6.
+If every vector has only finitely many nonzero components, multiplication
+by $i$ on component $i$ is an everywhere-defined unbounded symmetric
+operator. Also the sequence of coordinate projections on $H$ multiplied
+by $i$ is pointwise bounded with norms $i$. Either principle rules this
+out. Normalize the nonzero components of a vector with infinite support.
+
+The unit-vector assertion gives countable multiple choice. Given nonempty
+sets $S_i$, apply it to $\ell^2(\prod_{k\le i}S_k)$ for $i\ge1$. For each
+obtained unit vector take the finite nonempty set of indices where its
+modulus is maximal. Such a set exists by finiteness above half the positive
+supremum. For each $k$ project the tuples at the first available $i\ge k$
+onto their $k$th coordinate.
+
+Now let $T_i:X\to Y$ be linear maps of Hilbert spaces, each unbounded
+or of norm greater than $i$. Multiple choice yields finite nonempty sets
+$F_i$ of unit vectors with $\|T_i x\|>i$. Write $L_i$ for the restriction
+of $T_i$ to $\operatorname{span}F_i$, with target its finite-dimensional
+range. The top eigenspace of $L_i^*L_i$ is canonical and nonzero, and its
+unit vectors all have image norm greater than $i$. Apply the unit-vector
+assertion to these spaces. The finite-dimensional spectral theorem here
+is used individually, without choosing bases simultaneously.
+
+For an unbounded symmetric operator take every $T_i$ equal to that
+operator and apply Lemma~\ref{seq}. For a pointwise bounded sequence
+$(S_j)$ with unbounded norms take $T_i$ to be the first $S_j$ of norm
+greater than $i$ and apply Lemma~\ref{seq} to $p(x)=\sup_j\|S_jx\|$.
+Both cases contradict boundedness on the selected sequence, listed by
+increasing indices.
+\end{proof}
+{\small\emph{Status.} Research draft developed with ChatGPT. The separation
+argument has not been peer reviewed.}
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\bibitem{C} J. Z. Chen, \emph{Ground model definability without choice},
+\href{https://arxiv.org/abs/2612.23234v1}{arXiv:2612.23234v1}.
+\bibitem{F} A. F. D. Fellhauer, \emph{On the relation of three theorems
+of analysis to the axiom of choice},
+\href{https://doi.org/10.4115/jla.2017.9.1}{J. Logic Anal. 9 (2017), paper 1}.
+\bibitem{K} A. Karagila, \emph{Fodor's lemma can fail everywhere},
+Acta Math. Hungar. 154 (2018), 231--242.
+Numbering from \href{https://arxiv.org/abs/1610.03985}{arXiv:1610.03985}.
+\end{thebibliography}
+\endgroup
+\end{document}

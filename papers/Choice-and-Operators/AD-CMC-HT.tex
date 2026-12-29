@@ -1,0 +1,445 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt,headsep=17pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{18334C}
+\definecolor{teal}{HTML}{00675F}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Determinacy, countable multiple choice and the Hellinger--Toeplitz theorem}]{hyperref}
+\setlength{\parskip}{4pt}
+\linespread{1.08}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\topic}{The operator}
+\fancyhead[L]{\small\sffamily\color{ink}Determinacy and countable multiple choice}
+\fancyhead[R]{\small\sffamily\color{teal}\topic}
+\fancyfoot[L]{\small\sffamily\color{ink}Research draft}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\page}[2]{\clearpage\renewcommand{\topic}{#1}\section*{\color{ink}#2}}
+\newcommand{\lead}[1]{\par\noindent{\color{teal}\bfseries #1.}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\OD}{\mathrm{OD}}
+\newcommand{\hod}{\mathrm{HOD}}
+\newcommand{\tc}{\mathrm{TC}}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\AD}{\mathsf{AD}}
+\newcommand{\DC}{\mathsf{DC}}
+\newcommand{\MC}{\mathsf{CMC}}
+\newcommand{\PC}{\mathsf{PC}(2)}
+\newcommand{\HT}{\mathsf{HT}}
+\newcommand{\con}{\mathrm{Con}}
+\newcommand{\N}{\mathbb N}
+\newtheorem{lem}{Lemma}
+\newtheorem*{thm}{Theorem}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries\color{ink}Determinacy, countable multiple choice and the\\[4pt]
+Hellinger--Toeplitz theorem\par}
+\end{center}
+\noindent
+Write $\MC$ for the assertion that every sequence of nonempty sets admits a
+sequence of nonempty finite subsets. Write $\PC$ for partial choice for pairs:
+every sequence of two-element sets admits a choice function on an infinite
+set of indices. Let $\HT$ assert that every everywhere-defined symmetric
+linear operator on a Hilbert space is bounded.
+\begin{thm}
+The following relative consistency implication holds:
+\[
+ \con(\ZF+\AD)\ \Longrightarrow\
+ \con(\ZF+\AD+\DC_{\R}+\MC+\neg\PC+\neg\HT).
+\]
+The failure of $\HT$ can be witnessed on a space with an explicit orthonormal
+basis, by a positive symmetric operator.
+\end{thm}
+\lead{The operator in pure ZF}
+Suppose $(P_n)_{n\ge1}$ is a sequence of pairs with no infinite partial
+choice function. Put $I=\coprod_{n\ge1}P_n$ and take $H=\ell^2(I)$ over
+$\R$ or $\mathbb C$, using the supremum of the finite sums of squared moduli.
+This space is complete by coordinatewise limits and the finite-sum estimates:
+pass the Cauchy bound to the limit on each finite set, then take the supremum.
+Its coordinate vectors have dense linear span by the same finite-sum definition.
+
+On the block $P_n$ let $Q_n$ subtract the mean of the two coordinates. This
+is the orthogonal projection onto the line of zero-sum vectors. For every
+$x\in H$ the set
+\[
+ J_x=\{n: Q_n(x|_{P_n})\ne0\}
+\]
+is finite. Otherwise the point with the smaller value of $x$ on each such
+pair gives an infinite partial choice function, using lexicographic order
+on $\mathbb C$. Therefore
+\[
+                     (Tx)|_{P_n}=nQ_n(x|_{P_n})
+\]
+defines a linear operator on all of $H$. Blockwise self-adjointness gives
+symmetry and $\langle Tx,x\rangle=\sum_n n\|Q_n(x|_{P_n})\|^2\ge0$.
+For any fixed $n$, a unit vector on the zero-sum line has image of norm $n$.
+This proves $\HT\Rightarrow\PC$ in $\ZF$.
+
+\lead{Independence}
+The other direction of the independence result holds in $L(\R)$ under
+determinacy. There $\DC$ implies $\MC$ and the usual Baire category proof
+of $\HT$ applies. In fact, for symmetric $S$ the sets $\{x:\|Sx\|\le m\}$
+are closed since $\|Sx\|=\sup_{\|y\|\le1}|\langle x,Sy\rangle|$. An interior
+ball in one such set gives a bound near zero by subtraction.
+
+\lead{Plan}
+We construct the pairs while keeping all sets of reals unchanged from a
+model of determinacy. A forcing from HOD supplies distinct labels. A second
+forcing builds graphs with involutions. We keep unordered pairs of lists
+of vertices in an inner model. The lists can be combined to obtain finite
+choices even though the marked pairs cannot be oriented on any infinite
+subfamily. The use of graphs of increasing height is motivated by
+Chen~\cite{Chen} and an earlier working note on uniform boundedness.
+\page{The ground model}{1. Labels without new sets of reals}
+Work in $V=L(\R)\models\ZF+\AD$, where $\R=\omega^\omega$ for set theory.
+Such a ground is obtained by passing to $L(\R)$ in any model of $\ZF+\AD$,
+since strategies are coded by reals. Kechris's theorem~\cite{K} gives $\DC$
+in $V$. Put $J=\hod^V$. We spell out the small forcing argument behind the
+use of HOD, compare \cite[Lemma 2.12 and Section 5]{IT}.
+
+\lead{A small outer model}
+In $J$ take the forcing $\B$ of ordinal codes for nonempty ordinal-definable
+sets $U\subseteq\R^m$, $m<\omega$, with the length recorded. A stronger
+condition has greater or equal length and projects into the weaker one.
+Use the canonical OD well-order of these sets in $V$ to enumerate them
+without repetition. The coded order is a set of pairs of ordinals definable
+from ordinals, hence belongs to $J$.
+
+In an auxiliary forcing extension of $V$ let $z$ be generic for finite
+sequences of ground reals ordered by end extension. Its range is $\R^V$.
+The codes whose sets contain the relevant initial segments of $z$ form a
+filter $H$ on $\B$, by intersection of cylinders. If $D\in J$ is dense,
+then for each $m$ the union of the projections to length $m$ of the members
+of $D$ of length $\ge m$ covers $\R^m$. Indeed its complement is OD in $V$
+and, if nonempty, would be a condition with no refinement in $D$. Thus it
+is dense for a finite sequence to extend to a member of $D$, so $H$ is
+$J$-generic. Codes for digit tests, indexed in $J$ by natural numbers,
+recover $z$ from $H$. Consequently $V\subseteq J[H]$, since $J[H]$ contains
+$\R^V$ as a set and the construction of $L(\R^V)$ is absolute. In $J[H]$
+the ground reals form a countable set.
+
+\lead{The label forcing}
+Choose in $J$ a regular uncountable cardinal $\kappa>|\B|^J$ and set
+\[
+ \PP=\bigl(\operatorname{Fn}((\N_{\ge1}\times\kappa)\times\kappa,2,
+                                  {<}\kappa)\bigr)^J
+\]
+ordered by extension. In $J[H]$, $\kappa$ is still regular and $\PP$ is
+$({<}\kappa)$-distributive by Easton's lemma, since $\B$ is $\kappa$-cc and
+$\PP$ is $({<}\kappa)$-closed in $J$.
+
+To see the distributivity directly, work in $J$ with a $\B$-name for a
+dense open subset of $\PP$ forced to be such below $b$. Given $e\in\PP$,
+enumerate the conditions below $b$. At each one choose a refinement in
+$\B$ forcing some further strengthening of the current $\PP$-condition to
+be in the named set. Keep the stronger $\PP$-condition, using closure
+at limits. A final lower bound is forced by $b$ to be in the set, by
+density of the refinements and openness. Repeat for fewer than $\kappa$
+names using regularity. All these choices take place in $J$.
+
+Hence $\kappa$ is regular in $V$ too.
+Every family in $V$ of dense open subsets of $\PP$ indexed by an ordinal
+below $\kappa$, or by $\R^V$, has dense intersection. This holds in $J[H]$
+and descends to $V$ because the conditions and the family are unchanged.
+
+Thus for $G\subseteq\PP$ generic over $V$, $V[G]$ adds no subset of $\R$
+and no sequence of length $<\kappa$ of ground elements. For the latter
+claim intersect the dense open sets deciding individual values below a
+condition forcing the range into a fixed ground set. For subsets use the
+sets deciding membership. In particular $\kappa$ stays regular. The rows
+$g_{n,\xi}=\{\eta:(\bigcup G)(n,\xi,\eta)=1\}$ are pairwise distinct
+by density.
+\page{The graph forcing}{2. Involutions on graphs of increasing height}
+\lead{Dependent choice after the first forcing}
+In $V[G]$, $\DC_{\R}$ holds by preservation of all sets of reals. Every
+nonempty set there is a surjective image of $\alpha\times\R$ for some
+ordinal $\alpha$. Indeed in $L(\R)$ this follows by unwinding the finite
+definitions over its levels. Apply it to the ground set of subnames of a
+name and evaluate those whose conditions belong to $G$, using any one
+element as a default. This yields $\DC$ in $V[G]$. For a serial relation,
+at each finite history take the least ordinal coordinate admitting some
+real coding a legal next point. The ordinal coordinates so far are determined
+by the real history. Apply $\DC_{\R}$ to the resulting legal finite real
+histories, coded by reals.
+
+\lead{Conditions}
+Define a ground preorder $\QQ$ on the vertices
+$(n,l,\xi)$ with $n\ge1$, $0\le l\le n$, $\xi<\kappa$. In component $n$
+mark $s_n=(n,n,0)$ and $t_n=(n,n,1)$. A condition $p$ consists of the
+following data.
+\begin{enumerate}
+\item Its vertex set $C_p$ contains every mark and has all indices $\xi$
+bounded below $\kappa$. Its bottom domain
+$B_p=\{(n,\xi):(n,0,\xi)\in C_p\}$ belongs to $J$.
+\item A simple graph on $C_p$ has edges only within components and between
+consecutive levels. Write $C_{p,n}$ for the vertices in component $n$.
+\item A level-preserving involutive graph automorphism $f_{p,n}$ of each
+component fixes every bottom vertex and preserves the marked pair setwise.
+It interchanges the marks for all but finitely many $n$. The least moved
+level $m_{p,n}$, taken as $n+1$ for the identity, tends to infinity with $n$.
+\end{enumerate}
+Write $q\le p$ if $q$ extends the graph of $p$ as an induced subgraph and
+\[
+                     f_{p,n}\subseteq f_{q,n}
+                  \quad\text{for all but finitely many }n. \tag{1}
+\]
+We keep all representatives of equivalent conditions. In particular changing
+finitely many involutions to the identity does not change the forcing strength.
+The condition on the marks alone with the swaps is a weakest condition.
+
+\lead{Why the exception in (1) matters}
+At a fixed component an extension can distinguish vertices that were formerly
+interchanged, by discarding its old involution. Globally the swaps still
+survive in the tail of each condition. We use the first fact for injective
+coding and the second to rule out infinite partial choice.
+
+\lead{Vertices and separation}
+One may add a specified vertex as an isolated point and take the identity
+in its component. For two distinct positive-level vertices on the same
+level of a component one may include both, then add a fresh vertex one
+level below adjacent to exactly one of them, again resetting the involution
+in that component. Finite additions at the bottom preserve membership of
+$B_p$ in $J$. These are dense requirements. In the generic graph every
+vertex occurs, and different vertices on the same positive level in a
+component have different neighborhoods on the level below.
+\page{Closure and genericity}{3. Countable closure and simultaneous supports}
+\begin{lem}
+The preorder $\QQ$ is countably closed in $V$ and in $V[G]$.
+\end{lem}
+\begin{proof}
+Take a descending sequence $(p_i)_{i\ge1}$ in $V$. Form the union graph $U$.
+All indices in it are bounded below $\kappa$ by regularity. Its bottom domain
+need not belong to $J$. Enlarge that domain to $\N_{\ge1}\times\gamma$ for
+a sufficiently large $\gamma<\kappa$, adding isolated vertices. Continue to
+denote this enlarged graph by $U$.
+
+Choose strictly increasing thresholds $M_j$ such that for $n\ge M_j$ the
+first $j$ involutions in component $n$ are nested, $f_{p_j,n}$ interchanges
+the marks, and $m_{p_j,n}\ge j+2$. This uses only finitely many eventual
+requirements at each $j$. For $M_j\le n<M_{j+1}$ start with
+$f=f_{p_j,n}$ on $C_{p_j,n}$ and write $m=m_{p_j,n}$.
+
+Extend $f$ by fixing every additional vertex of $U_n$ at levels $<m-1$.
+Such vertices cannot be adjacent to a moved vertex, so this is an involution
+on the induced graph on its enlarged domain $D$. To extend further,
+make a second copy of $U_n$ by mapping $D$ onto itself via this involution
+and every vertex $v$ outside $D$ to a fresh vertex $v'$ on its own level.
+Keep the union of the two edge sets, with no edges between the two parts
+off $D$. The graphs agree on $D$. Interchanging $v$ and $v'$ and acting
+on $D$ as prescribed gives an automorphism of order dividing two.
+No new bottom vertex is needed. The least moved level is at least $m-1$.
+
+The fresh indices can be chosen by shifting the old indices into a disjoint
+bounded interval of $\kappa$. For $n<M_1$ use the identity on $U_n$. These
+components together form a condition extending each $p_i$ by (1), since
+$j$ tends to infinity. The same closure holds in $V[G]$ as every countable
+sequence of elements of the ground preorder is in $V$.
+\end{proof}
+
+\lead{Why the height increases}
+Extending the involution to an arbitrary larger graph by this construction
+can cost one level of fixed vertices. The diagonal selection leaves enough
+fixed levels to protect the bottom throughout. A single global involution
+of the eventual graph fixing the bottom would fix every vertex, since the
+lower neighborhoods distinguish vertices.
+
+\lead{The full extension}
+Let $G\times F$ be $\PP\times\QQ$-generic over $V$ and put $W=V[G][F]$.
+By $\DC$ in $V[G]$ and countable closure, $\QQ$ adds no countable sequences
+of elements of any ground set of $V[G]$, and preserves $\DC$. For the
+latter, below a condition forcing a serial relation on a nonempty set, use
+$\DC$ on descending conditions with longer finite chains of witnessing
+subnames. A lower bound forces a whole chain. Thus $W$ has $\DC$ and
+every countable sequence in $W$ of elements of a fixed $V$-set lies in $V$.
+
+\lead{Common strengthening}
+Every sequence $(p_i)$ of members of $F$ in $W$ has a common strengthening
+in $F$. The sequence belongs to $V[G]$. In that model the conditions
+incompatible with some $p_i$ or stronger than all of them form a dense set:
+successively refine to be below $p_i$ whenever possible, stopping on
+incompatibility, and otherwise use countable closure. Genericity now gives
+the required member of $F$.
+\page{The inner model}{4. Unordered lists of vertices}
+In $W$, let $E$ be the union of the graphs in $F$. Code vertices by pure
+sets recursively, with tags to separate components and levels:
+\[
+ x_{n,0,\xi}=(n,0,g_{n,\xi}),\qquad
+ x_v=(n,l,\{x_w:w\ E\ v,\ w\text{ has level }l-1\})
+ \quad (v=(n,l,\xi),\ l>0).
+\]
+The density observations of Section 2 and distinctness of the rows give
+injectivity by induction. For a list $u:\omega\to C_{p,n}$ put
+$X(u)=(x_{u(k)})_{k<\omega}$. For $p\in F$ and a ground array
+$u=(u_n)_{n\ge1}$ of such lists, put
+\[
+ a(p,u)_n=\{X(u_n),\,X(f_{p,n}\circ u_n)\},\qquad
+ \A=\{a(p,u):p\in F,\ u\text{ as above}\}.
+\]
+An entry is a singleton or an unordered pair. Allowing repetitions lets us
+use constant lists. Define
+\[
+ P=(\{x_{s_n},x_{t_n}\})_{n\ge1},\qquad
+ D=\tc(\{\R,\A,P\}),\qquad N=L(D).
+\]
+Here $L(D)$ starts from the transitive set $D$ and iterates definable
+subsets, taking unions at limits. It is a transitive inner model of $\ZF$,
+and $V=L(\R)\subseteq N\subseteq W$ since the reals have not changed.
+
+\lead{Parameters}
+Each $y\in N$ is the value of a finite definition using ordinals, reals,
+$\R,\A,P$ and finitely many individual members of $\A$. Indeed every
+single list $X(u_n)$ occurring in an entry can be obtained from a member
+of $\A$ by resetting the involution at that one component to the identity,
+making the entry a singleton. The modified condition belongs to $F$ by
+equivalence. Every vertex code is obtainable this way using a constant list,
+since every vertex occurs. This also covers the lower vertex codes inside
+a vertex. The remaining objects in the transitive closure are obtained
+from such data by finite tuple and set operations, or are ordinals or reals.
+
+For precision, a definition can be coded by a finite tree. An internal node
+forms a subset of a specified $L_\alpha(D)$ by a formula with parameters
+given by earlier nodes. The leaves use the data above. This follows by
+induction on the construction of $L(D)$, including the elementary decoding
+operations for $D$. Evaluation is uniform using satisfaction for set
+structures. Invalid codes may be discarded. There is no need for a truth
+predicate for $N$.
+
+\lead{Symmetry}
+Use permutations of the bottom rows in $J$ preserving $n$, acting jointly
+on $\PP$ and the bottom of $\QQ$. At positive levels allow arbitrary ground
+permutations within each level and component preserving the marked pairs.
+Transport edges and conjugate involutions. For such a permutation $\pi$ the
+canonical names transform as $x_v\mapsto x_{\pi v}$ and
+$a(p,u)\mapsto a(\pi p,\pi u)$. Thus $\A$ and $P$ are invariant. For instance, the name for $\A$ is obtained by pairing
+the name for each $a(p,u)$ with the condition $(1_{\PP},p)$, ranging over
+all admissible ground pairs $(p,u)$. The array expression itself is evaluated
+from vertex names even outside $p$. Thus the transformation rule is a rule
+on names before evaluation, and does not require an automorphism of a
+transitive universe.
+\page{Preservation and the pairs}{5. Determinacy and failure of partial choice}
+\begin{lem}
+$\mathcal P(\R)^N=\mathcal P(\R)^V$. In particular $N$ satisfies $\AD$
+and $\DC_{\R}$.
+\end{lem}
+\begin{proof}
+Fix $Y\subseteq\R$ in $N$ and a code as in Section 4 with the finitely
+many array parameters $a(p_i,u^i)$. Fix $(d,p)\in G\times F$ with $p$
+stronger than all $p_i$ and forcing that the code evaluates to a subset of
+$\R$ (strengthen the product condition if necessary). Write $\dot Y$ for
+this evaluation. Any permitted permutation fixing the vertices of $C_p$
+pointwise preserves the expression for $\dot Y$ since it fixes every
+$p_i,u^i$ and preserves $\A,P$.
+
+For $r\in\R$, suppose $(e,q),(e',q')\le(d,p)$ give opposite decisions
+on $r\in\dot Y$ and $e,e'$ are compatible in $\PP$. We show this is
+impossible. Move the bottom rows of $e$ and $B_q$ outside $B_p$ away
+from those of $e'$ and $B_{q'}$, fixing $B_p$ pointwise. Explicitly bound
+all indices by $\gamma<\kappa$ and, in each component, interchange $\xi$
+with $\gamma+\xi$ for $\xi<\gamma$ with $(n,\xi)\notin B_p$. This permutation
+belongs to $J$ because $B_p\in J$. At every positive level similarly move
+all vertices of $q$ outside $C_p$ away from $q'$, using a sufficiently
+large bound and fixing $C_p$. Call the combined permutation $\pi$.
+
+Now $\pi e,e'$ are compatible, and $\pi q,q'$ meet exactly on $C_p$.
+Take the union graph with no cross edges. Outside finitely many components
+the two involutions extend $f_{p,n}$, so they agree on the intersection
+and their union is an involutive automorphism. On the exceptions take the
+identity. The least moved levels still tend to infinity, the bottom domain
+is in $J$, and (1) gives a common extension. This contradicts the two
+decisions by the symmetry lemma.
+
+Consequently in $V[G]$ we recover $Y$ as the set of $r$ for which there
+exist $e\in G$ and $q\in\QQ$ with $(e,q)\le(d,p)$ forcing $r\in\dot Y$.
+The truth lemma gives one inclusion. For the other, an actual negative
+decision would have first coordinate compatible with $e$. Section 1
+now gives $Y\in V$. Both stated axioms transfer since strategies and
+countable real sequences are coded by reals.
+\end{proof}
+
+\lead{No infinite partial choice}
+Suppose $c\in N$ chooses from $P$ on an infinite set $I_0$. In $W$ encode
+the indices and orientations by $I_0$ and $b:I_0\to2$, using $s_n$ for $0$
+and $t_n$ for $1$. Both codes are in $V$. The map sending an index to its oriented vertex code
+has an ordinary product-forcing name formed directly from $I_0,b$ and the
+individual vertex names. This name need not be invariant.
+
+With the definition parameters
+of $c$ as above, a single $(d,p)\in G\times F$ forces that evaluation to
+equal the entire sequence specified by these codes, with $p\le p_i$ for
+all its array parameters. Choose $n\in I_0$ where $f_{p,n}$ swaps the marks
+and extends every $f_{p_i,n}$. Apply $f_{p,n}$ on $C_{p,n}$ and the identity
+elsewhere. It fixes the condition and each array parameter, since it just
+exchanges the two lists at $n$. It reverses the prescribed value at $n$,
+contradicting distinctness. Deciding the entire
+orientation code before choosing $n$ is essential. If one first picked
+$n$ and then strengthened to decide that value, (1) could allow exactly
+that component to become exceptional. Thus $N\models\neg\PC$.
+\page{Finite choices}{6. Countable multiple choice}
+\begin{lem}
+For every sequence $(a^i)_{i<\omega}$ in $W$ of members of $\A$ there
+exists a sequence $(K_i)_{i<\omega}$ in $N$ of finite sets with
+$a^i\in K_i\subseteq\A$ for all $i$.
+\end{lem}
+\begin{proof}
+In $W$ use countable choice to write $a^i=a(p_i,u^i)$ with $p_i\in F$,
+and take $p\in F$ stronger than all $p_i$ by Section 3. Put
+$E_i=\{n:f_{p_i,n}\not\subseteq f_{p,n}\}$. Each $E_i$ is finite and the
+whole sequence of these sets lies in $V$ since it is coded by a real.
+
+Using a fixed bijection $\omega\times2\times\omega\to\omega$, form one
+list $w_n$ in each component by putting in positions $(i,0,k)$ and $(i,1,k)$
+respectively
+\[
+                   u^i_n(k),\qquad f_{p_i,n}(u^i_n(k)).
+\]
+This is an array of vertex indices in $V$ by absence of new countable
+sequences of ground elements. Hence $a^*=a(p,w)$ belongs to $\A$.
+
+Inside $N$, from each list in $a^*_n$ extract the two sublists with first
+index $i$, and take their unordered pair. Let $D_{i,n}$ consist of the
+resulting possibilities. There are at most two, one of which is $a^i_n$.
+If $n\notin E_i$, applying $f_{p,n}$ merely reverses the two sublists, so
+$D_{i,n}$ is a singleton. Thus
+\[
+                    K_i=\A\ \cap\ \prod_{n\ge1}D_{i,n}
+\]
+is finite and contains $a^i$. The entire sequence is defined from $a^*$
+in $N$. In particular the product requires choices only on a finite set
+for each $i$.
+\end{proof}
+
+\lead{From arrays to arbitrary sets}
+Let $(Y_j)_{j<\omega}\in N$ consist of nonempty sets. In $W$ select $y_j\in
+Y_j$ and definition codes for them as in Section 4. This is set-sized:
+one can first restrict for each $j$ to codes of least possible rank.
+The countable list of finite syntactic, ordinal and real data belongs to
+$V$ by Section 3. Enumerate the array slots in the codes, padding with a
+fixed array if needed. Apply the lemma to their values. In $N$ evaluate
+each code on all combinations from its finitely many finite sets of
+candidates, retaining just the valid outputs in $Y_j$. These finite sets
+are constructed simultaneously by Replacement and contain the original
+$y_j$. This proves $\MC$ and finishes the theorem. \hfill$\square$
+
+\par\smallskip
+{\small\emph{Status.} This is a proposed proof developed in a discussion
+with ChatGPT. It has not been peer reviewed.}
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\bibitem{Chen} J. Z. Chen, \emph{Ground model definability without choice},
+\href{https://arxiv.org/abs/2612.23234}{arXiv:2612.23234}.
+\bibitem{IT} D. Ikegami and N. Trang, \emph{Preservation of AD via forcings},
+\href{https://arxiv.org/abs/2304.00449}{arXiv:2304.00449}.
+\bibitem{K} A. S. Kechris, \emph{The axiom of determinacy implies dependent
+choices in $L(\R)$}, \href{https://doi.org/10.2307/2274099}{J. Symbolic Logic
+49 (1984), 161--173}.
+\end{thebibliography}
+\endgroup
+\end{document}
