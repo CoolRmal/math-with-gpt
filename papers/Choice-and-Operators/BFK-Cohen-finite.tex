@@ -1,0 +1,147 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in,headheight=16pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{19354D}
+\definecolor{teal}{HTML}{00655F}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Finitely additive probabilities on Cohen-finite sets}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Finitely additive probabilities on Cohen-finite sets}
+\fancyhead[R]{\small\color{teal}Research note\enspace\textperiodcentered\enspace December 2026}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\sect}[2]{\par\addvspace{9pt}\noindent{\large\sffamily\bfseries\color{ink}#1\quad #2}\par\nobreak\smallskip\noindent\ignorespaces}
+\newcommand{\lead}[1]{\par\addvspace{5pt}\noindent{\bfseries\color{teal}#1}\enspace\ignorespaces}
+\newcommand{\ZF}{\mathsf{ZF}}\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\Pow}{\mathcal P}\newcommand{\Fin}{\operatorname{Fin}}
+\newcommand{\PP}{\mathbb P}\newcommand{\sm}{\smallsetminus}
+\newcommand{\HS}{\mathrm{HS}}\newcommand{\G}{\mathcal G}
+\setlength{\parindent}{1.1em}\setlength{\parskip}{2pt}\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Finitely additive probabilities on Cohen-finite sets}\\[5pt]
+{\large On Question 11.0.2 of Blackadar, Farah and Karagila}
+\end{center}
+
+\noindent A set is \emph{Dedekind-finite} if it admits no injection from $\omega$.
+Following \href{https://arxiv.org/abs/2304.09602}{Blackadar, Farah and Karagila}
+(BFK, Definition 5.2.3), call $X$ \emph{Cohen-finite} if its set $\Fin(X)$ of finite subsets is Dedekind-finite.
+
+\lead{Theorem.} If $\ZF$ is consistent, so is $\ZF$ with the following assertion.
+There is an infinite Cohen-finite set $X\subseteq 2^\omega$ such that every finitely additive probability $\mu$ on $\Pow(X)$ is concentrated on a finite set. More precisely, for some finite $F\subseteq X$,
+$$
+    \mu(B)=\sum_{x\in B\cap F}\mu(\{x\}) \qquad (B\subseteq X).
+$$
+In particular no such probability vanishes on all singletons.
+
+The finite-partition supports and the three-piece argument for measures come from the W\k{e}glorz model studied by Brunner, Howard and Rubin (1997, Theorem~4). We implement them directly with Cohen reals. Section~3 explains how the earlier permutation model itself yields an answer to BFK via Jech--Sochor transfer.
+
+\sect{1}{Cohen reals with finite partitions as supports}
+Work over a ground model $V$ of $\ZFC$. Let $\PP$ consist of finite partial functions from $\omega\times\omega$ to $2$, ordered by extension, with stronger conditions smaller. The full group $\G=\operatorname{Sym}(\omega)$ acts on rows by
+$(\pi p)(\pi i,k)=p(i,k)$, and acts recursively on names. For each finite partition $D$ of $\omega$ in $V$, put
+$$
+    H_D=\{\pi\in\G:\pi[C]=C\text{ for every }C\in D\}.
+$$
+The subgroups containing some $H_D$ form a normal filter. Common refinements handle finite intersections, and conjugation by $\pi$ replaces $D$ by $\{\pi[C]:C\in D\}$.
+Say $D$ supports a name if every member of $H_D$ fixes the name. Let $\HS$ consist of the names that have such supports hereditarily.
+
+For a $V$-generic filter $G$, the interpretations of these names form a transitive model $M=\HS^G$ of $\ZF$ between $V$ and $V[G]$. We use the ordinary forcing symmetry lemma
+$$
+    p\Vdash\varphi(\dot a)\quad\Longleftrightarrow\quad
+    \pi p\Vdash\varphi(\pi\dot a)
+$$
+for tuples of names. See Karagila, \href{https://arxiv.org/abs/1610.03985}{\emph{Fodor's lemma can fail everywhere}}, Lemma~2.1 and Theorem~2.2.
+
+Write $r_i(k)=(\bigcup G)(i,k)$ and $X_A=\{r_i:i\in A\}$ for $A\subseteq\omega$ in $V$.
+The usual row names and set names satisfy $\pi\dot r_i=\dot r_{\pi i}$ and $\pi\dot X_A=\dot X_{\pi[A]}$.
+Isolating $i$ or separating $A$ from its complement supplies the respective supports, so each $X_A$ lies in $M$. The rows are pairwise distinct by density, since any two rows can be made to differ in a fresh column. Thus $X=X_\omega$ is infinite in $M$.
+
+The advantage of using partitions is that every ground-model subset of indices yields a subset of $X$ in $M$, yet each name still has a support with only finitely many cells. Permutations act on the names and conditions. We will compare compatible conditions to obtain conclusions about values in the same generic extension.
+
+\newpage
+\sect{2}{Finite subsets and probabilities}
+All forcing assertions below concern $V[G]$. The enumeration of the rows is available there. We use only the individual sets $X_A$ inside $M$.
+
+\lead{Finite subsets.} Take $f:\omega\to\Fin(X)$ in $M$, and let $D$ support a name $\dot f$ for it. Write $E$ for the union of the finite cells of $D$. We claim that $f(n)\subseteq X_E$ for every $n$.
+
+Fix $n$. In $V[G]$ write $f(n)=X_J$ for a finite $J\subseteq\omega$. Every such $J$ belongs to $V$. Choose $p\in G$ forcing that $\dot f$ is a function with $\dot f(\check n)=\dot X_J$. Suppose $i\in J$ lies in an infinite cell $C$ of $D$. Pick $j\in C$ outside $J$ and outside the rows mentioned by $p$. The transposition $\pi=(i\ j)$ belongs to $H_D$, and $p$ and $\pi p$ are compatible since $j$ is fresh. Their union forces both
+$$
+        \dot f(\check n)=\dot X_J
+        \qquad\text{and}\qquad
+        \dot f(\check n)=\dot X_{\pi[J]},
+$$
+contradicting distinctness of the rows. This proves the claim. The range of $f$ is contained in the finite set $\Pow(X_E)$, proving Cohen-finiteness.
+
+\lead{Probabilities.} Let $\mu$ be a finitely additive probability on $\Pow(X)$ in $M$. In $V[G]$ its graph remains a function, though its domain is only $\Pow(X)^M$. Its values on the sets $X_A$ and their comparisons with rationals are absolute, using Dedekind cuts for reals. Let $D$ now support a name $\dot\mu$ for $\mu$, and fix an infinite cell $C$ of $D$.
+
+For $A,B\subseteq C$ in $V$ with both sets and both relative complements infinite, we claim
+$$
+                      \mu(X_A)=\mu(X_B).
+$$
+Otherwise, exchanging $A,B$ if necessary, choose a rational $q$ and $p\in G$ forcing that $\dot\mu$ is a function and
+$$
+              \dot\mu(\dot X_A)<\check q<\dot\mu(\dot X_B).
+$$
+Let $R$ be the finite set of rows in $C$ mentioned by $p$. In $V$, map $A$ bijectively onto $B$ and $C\sm A$ bijectively onto $C\sm B$, sending $R$ outside $R$. Indeed, first assign distinct fresh images in the appropriate infinite targets, then match the remaining countably infinite sets. Extend by the identity off $C$ to obtain $\pi\in H_D$. Then $\pi p$ is compatible with $p$ and forces $\dot\mu(\dot X_B)<\check q$, a contradiction.
+
+Split $C$ in $V$ into three infinite sets $A_0,A_1,A_2$. The three sets $X_{A_i}$ and $X_{A_1\cup A_2}$ all have the same mass $t$. Additivity gives $t=2t$, hence $\mu(X_C)=3t=0$. There are only finitely many cells, so $X_E$ has mass one for the union $E$ of the finite cells of this support. Positivity gives the formula of the theorem with $F=X_E$.
+
+\lead{Consistency.} By G\"odel's constructible universe theorem, consistency of $\ZF$ implies consistency of $\ZFC$. A putative proof of contradiction in the target theory uses only a finite fragment. The forcing and symmetric model arguments for that fragment use only finitely many ground axioms. By reflection, downward L\"owenheim--Skolem and transitive collapse, $\ZFC$ proves the existence of a countable transitive model of those axioms. Constructing a generic filter over it yields a model of the target fragment. Thus the putative proof would give a contradiction in $\ZFC$ itself. \hfill$\square$
+
+\newpage
+\sect{3}{A second witness from a W\k{e}glorz model}
+The measure obstruction already occurs in the permutation model $\mathcal N_6$ with atoms. See Brunner, Howard and Rubin, \href{https://doi.org/10.4064/fm-154-2-97-121}{\emph{Choice principles in W\k{e}glorz' models}}, Fund. Math. \textbf{154} (1997), 97--121, Lemmas 1 and 3 and Theorem 4 (pp.~112--113). See also Brunner and Mihara, \href{https://econwpa.ub.uni-muenchen.de/econ-wp/pe/papers/9902/9902001.pdf}{\emph{Arrow's theorem, Weglorz' models and the axiom of choice}}, Math. Logic Quart. \textbf{46} (2000), 335--359, Lemmas 4, 11 and 13 in the preprint. We give the transfer explicitly using a two-colouring of the power set.
+
+\lead{The model with atoms.} In an ambient universe with choice and a countably infinite set $A$ of atoms, use all permutations of $A$ with supports given by finite partitions, as in Section 1. In the resulting model of set theory with atoms, $A$ is infinite and every ambient subset of $A$ belongs to the model, since it and its complement form a support after empty cells are discarded. Yet $\Pow(A)$ is Dedekind-finite. In fact a sequence of subsets has a single supporting partition. Every term is consequently a union of cells, so only finitely many values occur.
+
+Consider the following property of $A$. For every $\mathcal H\subseteq\Pow(A)$ there are pairwise disjoint $S,T,U\subseteq A$ with finite complement of their union such that
+$$
+           S,\quad T,\quad U,\quad T\cup U
+           \qquad\text{all belong to }\mathcal H\text{ or all lie outside it.}
+$$
+To see this, take a supporting partition for $\mathcal H$. In the ambient universe split each infinite cell into three infinite pieces. Unite the first pieces to obtain $S$, the second to obtain $T$ and the third to obtain $U$. The omitted finite cells have finite union. Each of the four displayed sets meets each infinite cell in an infinite set with infinite relative complement and misses all finite cells. Thus a permutation preserving each cell can carry any one to any other, while fixing $\mathcal H$.
+
+\lead{Transfer to pure sets.} The pure part of this permutation model satisfies choice. By Jech--Sochor (Jech, \emph{The Axiom of Choice}, Theorem~6.1), we may copy the full finite levels of the power set hierarchy over $A$ through level four to the corresponding levels over a set $Y$ in a model of $\ZF$. Here level zero consists of the atoms, and each further level takes one power set. The correspondence is onto at each of these levels, with power sets computed in the respective models.
+
+The colouring property uses levels through two. Indeed, a subset $B$ is finite precisely when every nonempty family of subsets of $B$ has an inclusion-minimal member. If $B$ is infinite, its cofinite subsets have no such member. This test also transfers infinitude of $A$.
+
+Dedekind-finiteness of $\Pow(A)$ says that every injective self-map is onto. An ordered pair of subsets of $A$, coded as $\{\{B\},\{B,C\}\}$, belongs to level three, and the graph of such a map belongs to level four. Hence $\Pow(Y)$ is Dedekind-finite, and so is $\Fin(Y)$.
+
+If a finitely additive probability $\mu$ on $\Pow(Y)$ vanished on singletons, apply the property to $\mathcal H=\{B\subseteq Y:\mu(B)\ge 1/2\}$. Membership of all four sets would give mass at least $3/2$ to the union of the three disjoint sets. Nonmembership would give $\mu(S)+\mu(T\cup U)<1$. Both contradict mass one of their cofinite union.
+
+In fact, for any finitely additive probability $\nu$, the increasing finite sets $\{y:\nu(\{y\})\ge 1/n\}$, $n\ge 1$, stabilize by Cohen-finiteness. If their finite union had mass less than one, normalizing the restriction to its complement would give a probability on $\Pow(Y)$ vanishing on singletons.
+
+This witness has Dedekind-finite power set. The witness in Section~1 has distinct subsets $\{x\in X:x(k)=1\}$ for distinct $k$, by density.
+
+\newpage
+\sect{4}{A stably finite operator algebra without tracial states}
+
+\lead{Corollary (BFK, Proposition 8.4.4).} Relative to the consistency of $\ZF$, there exists an infinite-dimensional complex Hilbert space $H$ such that
+$$
+  \mathcal B(H)\text{ is stably finite, has no tracial states, and has states separating points.}
+$$
+Both constructions give such a space. This answers Question~11.0.1 by realizing the hypothesis of \href{https://arxiv.org/pdf/2304.09602#page=40}{BFK, Proposition~8.4.4}. We include a proof in $\ZF$ to make the role of each hypothesis explicit.
+
+\lead{Finite supports.} Let $Z$ be either witness, and put $H=\ell^2(Z)$. Its coordinate vectors form an infinite orthonormal set. For every positive integer $n$ identify
+$$
+  M_n(\mathcal B(H))=\mathcal B(\ell^2(I)),\qquad I=Z\times\{1,\ldots,n\}.
+$$
+Every sequence of finite subsets of $I$ has finite union. Indeed, the projections onto $Z$ are finite sets and only finitely many can occur, since otherwise taking successive first occurrences would give an injection from $\omega$ into $\Fin(Z)$.
+
+For $v\in\ell^2(I)$ and $k\ge 1$, the set of $i$ with $|v(i)|\ge 1/k$ has at most $k^2\|v\|^2$ elements, by summing squares over finite subsets. Taking the union over $k$ shows that every vector has finite support.
+
+\lead{Stable finiteness.} Let $V$ be an isometry on $\ell^2(I)$. For any fixed $i\in I$ define recursively
+$$
+ F_0=\{i\},\qquad
+ F_{m+1}=F_m\cup\bigcup_{j\in F_m}\operatorname{supp}(Ve_j).
+$$
+Each $F_m$ is finite, so $F=\bigcup_m F_m$ is finite as well. Its coordinate span is invariant under $V$. An isometry from a finite-dimensional space into itself is onto, so $e_i$ belongs to the range of $V$. This holds for each $i$, and every vector is a finite linear combination of coordinate vectors. Thus $V$ is onto. In every matrix size we have proved $V^*V=1\Rightarrow VV^*=1$, as required.
+
+\lead{Absence of traces.} If $\tau$ were a tracial state, let $P_B$ denote the projection retaining exactly the coordinates in $B\subseteq Z$. The rule
+$$
+                 \mu(B)=\tau(P_B)
+$$
+defines a finitely additive probability on $\Pow(Z)$. Swapping any two coordinates conjugates their singleton projections by a unitary, so all singletons have a common mass $t$. For every positive integer $m$ there are $m$ distinct points, hence $mt\le 1$. Thus $t=0$, contradicting the measure conclusion for $Z$.
+
+\lead{Separation.} The vector states $T\mapsto\langle T\xi,\xi\rangle$ for unit vectors $\xi$ separate operators. Indeed, equality on all unit vectors implies equality of the quadratic forms everywhere by scaling, and complex polarization recovers all matrix coefficients. \hfill$\square$
+\end{document}

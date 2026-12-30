@@ -42,3 +42,17 @@ $$
 | [Determinacy and HT without uniform boundedness](AD-HT-UBP.pdf) · [TeX](AD-HT-UBP.tex) | Can all Hilbert-to-Hilbert linear maps be bounded while an everywhere-defined map into a Banach space is unbounded? |
 
 The last two notes take consistency of ZF + AD as their starting point. Neither separates dependent choice from countable choice.
+
+## Stable finiteness without tracial states
+
+[Two proofs and the Hilbert space corollary (PDF)](BFK-Cohen-finite.pdf) · [TeX](BFK-Cohen-finite.tex)
+
+The note addresses [Blackadar, Farah and Karagila, Questions 11.0.1 and 11.0.2](https://arxiv.org/pdf/2304.09602#page=49). Relative to ZF, there is an infinite Cohen-finite set X on whose power set every finitely additive probability is concentrated on a finite set.
+
+- Sections 1–2 give a direct symmetric extension with X a set of Cohen reals.
+- Section 3 uses the permutation model of [Brunner, Howard and Rubin (1997), Lemmas 1 and 3 and Theorem 4](https://doi.org/10.4064/fm-154-2-97-121). A two-colouring argument gives a finite-level Jech–Sochor transfer to ZF. In this construction even the power set of X is Dedekind-finite.
+- Section 4 proves the operator-algebra consequence of BFK Proposition 8.4.4 for either witness. The following algebra is stably finite and has no tracial states, while its vector states separate points.
+
+$$
+\mathcal B(\ell^2(X)).
+$$
