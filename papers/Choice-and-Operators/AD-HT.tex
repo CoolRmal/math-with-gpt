@@ -1,0 +1,226 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in,headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{18334C}
+\definecolor{teal}{HTML}{00675F}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+  pdftitle={The independence of Hellinger--Toeplitz under determinacy}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\topic}{The diagonal operator}
+\fancyhead[L]{\small\sffamily\color{ink}Hellinger--Toeplitz under determinacy}
+\fancyhead[R]{\small\sffamily\color{teal}\topic}
+\fancyfoot[L]{\small\sffamily\color{ink}Research draft\enspace\textperiodcentered\enspace January 2027}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.115}
+\raggedbottom
+\newcommand{\sect}[2]{\par\addvspace{9pt}\noindent{\large\sffamily\bfseries\color{ink}#1\quad #2}\par\nobreak\smallskip\noindent\ignorespaces}
+\newcommand{\lead}[1]{\par\addvspace{4pt}\noindent{\bfseries\color{teal}#1.}\enspace\ignorespaces}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\pow}{\mathcal P}
+\newcommand{\hod}{\mathrm{HOD}}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\AD}{\mathsf{AD}}
+\newcommand{\DC}{\mathsf{DC}}
+\newcommand{\HT}{\mathsf{HT}}
+\newcommand{\CMC}{\mathsf{CMC}}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\supp}{\operatorname{supp}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}The independence of Hellinger--Toeplitz\\[3pt]
+under determinacy\par}
+\end{center}
+
+\noindent Write $\HT$ for the assertion that every everywhere-defined symmetric linear
+operator on a real or complex Hilbert space is bounded. Let $\DC_{\R}$ denote
+dependent choice for relations on nonempty sets of reals.
+
+\lead{Theorem}
+Assume $\Con(\ZF+\AD)$. Then $\HT$ is independent of $\ZF+\AD$, even
+with $\DC_{\R}$ added. Write $\mathsf{B}=\ZF+\AD+\DC_{\R}$.
+Starting from a model
+$V=L(\R)$ of determinacy, we obtain an inner model $M$ of a forcing extension
+with
+\[
+ V\subseteq M,\qquad \pow(\R)^V=\pow(\R)^M,\qquad
+ V\models\mathsf{B}+\HT,\qquad M\models\mathsf{B}+\neg\HT .
+\]
+In $M$ a positive diagonal operator witnesses the failure of $\HT$ on a space
+whose standard orthonormal basis is also a Hamel basis.
+
+\sect{1}{An unbounded operator defined on every vector}
+Work in $\ZF$. Suppose $X$ is linearly ordered, admits no injection
+$\omega\to X$ (it is \emph{Dedekind-finite}), and carries a surjection
+$p:X\to\omega$. On $H=\ell^2(X)$ use the norm
+\[
+  \|v\|^2=\sup\Bigl\{\sum_{x\in F}|v(x)|^2:F\subseteq X\text{ finite}\Bigr\}.
+\]
+This space is complete even for Cauchy nets. For a Cauchy net $(v_i)$ the
+scalar limits $v(x)=\lim_i v_i(x)$ exist and are unique, so they define
+a function without any choice. If $\|v_i-v_j\|\le\varepsilon$ for
+$i,j\ge i_0$, then for each finite $F$ and $i\ge i_0$,
+\[
+ \sum_{x\in F}|v_i(x)-v(x)|^2
+ =\lim_j\sum_{x\in F}|v_i(x)-v_j(x)|^2\le\varepsilon^2.
+\]
+Taking the supremum gives $v-v_i\in H$ and $\|v-v_i\|\le\varepsilon$.
+Thus $v\in H$ and $v_i\to v$.
+
+\lead{Finite support}
+For $k\ge1$ the set $F_k=\{x:|v(x)|\ge 1/k\}$ has at most
+$k^2\|v\|^2$ elements. List each $F_k$ in increasing order, then concatenate
+the lists and discard repetitions. If their union were infinite this would
+inject $\omega$ into $X$. Thus $\supp v$ is finite and $H=c_{00}(X)$.
+
+\lead{The multiplier}
+Define
+\[
+                 (Tv)(x)=(p(x)+1)v(x).
+\]
+Finite support makes $T$ everywhere defined. The weights are positive and
+real, so $T$ is positive and symmetric. For each $n$ there exists $x$ with
+$p(x)=n$, whence $\|Te_x\|=n+1$ while $\|e_x\|=1$. This rules out any
+uniform bound without choosing a sequence of such $x$'s.
+
+\noindent This is the inverse of the diagonal map in Blackadar, Farah and
+Karagila~\cite[\S8.5.4]{BFK}. See also their Proposition~6.0.3 for the
+general finite-support criterion.
+
+\clearpage
+\renewcommand{\topic}{Preserving the sets of reals}
+\sect{2}{Two models with the same sets of reals}
+Starting in any model of $\ZF+\AD$, pass to its $L(\R)$ and call this
+ground model $V$. All reals remain, so every game on the integers in the
+inner model retains a winning strategy. Both strategies and plays are coded
+by reals. Thus $V\models\AD$, and Kechris's theorem~\cite{K} gives
+$V\models\DC$.
+
+\lead{The positive direction}
+In $V$ the Baire category theorem holds by $\DC$. For an everywhere-defined
+symmetric operator $S$ on a Hilbert space, the sets
+\[
+ C_m=\{u:\|Su\|\le m\}
+     =\bigcap_{\|v\|\le1}\{u:|\langle u,Sv\rangle|\le m\},
+ \qquad m\ge1,
+\]
+are closed and cover the space. If $B(u_0,r)\subseteq C_m$, then
+$\|Sh\|\le 2m$ for $\|h\|<r$ by subtraction. Such a ball exists by Baire
+category, proving $\HT$ in $V$.
+
+\lead{The preservation input}
+Put $J=\hod^V$ and $\kappa=\Theta^V$, where $\Theta$ is the least nonzero
+ordinal that is not a surjective image of $\R$. We use the $L(\R)$ case
+of Ikegami and Trang~\cite[Theorem 5.1, Case 1, and footnote 3]{IT}.
+Forcing over $V$ with $\operatorname{Add}(\kappa,1)^J$ adds no reals
+and no sets of reals. Here $J$ computes the conditions, while genericity
+is over $V$.
+
+We use a presentation with columns. Let $I=\omega\times\kappa$ and set
+\[
+ \PP=\bigl\{q:q\text{ is a partial function } I\times\kappa\to 2,\
+                    |\operatorname{dom}q|<\kappa\bigr\}^{J},
+\]
+ordered by extension. In $J$ fix a bijection $\kappa\to I\times\kappa$.
+The ordinal $\kappa$ is regular in $J$, so every condition can be extended
+in $J$ to one whose domain is the image of an initial segment. These
+conditions form a dense copy of the forcing in~\cite{IT}. The copy remains
+dense in $V$ since the poset and the witnessing extensions are in $J$.
+
+\lead{The set of columns}
+Let $G$ be $\PP$-generic over $V$ and $g=\bigcup G$. In $V[G]$ put
+\[
+ a_{n,\xi}=\{\alpha<\kappa:g((n,\xi),\alpha)=1\},\qquad
+ X=\{(n,a_{n,\xi}):(n,\xi)\in I\}.
+\]
+The generic function is total by density. Two distinct columns differ
+because below any condition one can assign opposite bits at a fresh
+height. In particular, the top condition forces pairwise distinctness.
+
+\lead{The intermediate model}
+Take $M=L(\langle\R,X\rangle)$ in $V[G]$, starting the constructible
+hierarchy from the transitive closure of $\{\langle\R,X\rangle\}$.
+It contains $V$ by absoluteness of $L(\R)$. Consequently
+\[
+             \pow(\R)^V=\pow(\R)^M=\pow(\R)^{V[G]} .
+\]
+The same games, plays and strategies give $\AD$ in $M$. For $\DC_{\R}$,
+let $R$ be a relation on a nonempty set $A$ of reals in $M$ such that each
+$x\in A$ has an $R$-successor in $A$. Coding pairs of reals by reals shows
+that $A,R\in V$. The successor condition holds there as well, since $A$ is
+the same set. A chain supplied by $\DC$ in $V$ belongs to $M$.
+
+\clearpage
+\renewcommand{\topic}{The finite-parameter argument}
+\sect{3}{A surjection onto the integers with no injection back}
+In $M$ the map $p(n,a)=n$ is onto $\omega$. Order $X$ first by $n$, then
+lexicographically by the characteristic functions of the subsets $a$ of
+$\kappa$. The first differing ordinal decides the order.
+
+\lead{Finite parameters}
+Suppose $f:\omega\to X$ is injective in $M$. In $V[G]$, $f$ is uniquely
+definable from $X$, ground-model parameters and a finite tuple of columns
+$(a_i)_{i\in E}$, where $E\subset I$ is finite. Indeed the transitive
+closure used to start the hierarchy consists of objects definable from
+these kinds of parameters. At a successor stage substitute definitions
+for the finitely many earlier parameters and use satisfaction for that
+set-sized level, whose index is an ordinal. Limit stages add no individual
+objects. The reals and all ordinals are available as ground parameters.
+
+\lead{Exchanging a column}
+Choose $m$ with $f(m)=(n,a_{n,\xi})$ and $i=(n,\xi)\notin E$.
+This is possible by injectivity. Let $\varphi$ be the definition above
+with the indicated parameters. By the forcing theorem some $q\in G$
+forces both that $\varphi$ defines a unique function and that its value
+at $m$ is $(n,\dot a_{n,\xi})$. Use check names for the ground parameters
+and the canonical names for $X$ and the columns.
+
+Pick $\eta\ne\xi$ so that $j=(n,\eta)\notin E$ and $q$ assigns no bits
+on column $j$. Such a column exists since $q$ uses fewer than $\kappa$
+columns in $J$. The transposition $\pi$ of $i$ and $j$ acts on $\PP$.
+It sends $\dot a_i$ to $\dot a_j$ and fixes the name for $X$ because the
+two columns have the same first index. It fixes each parameter name in
+$\varphi$, since $i,j\notin E$ and all check names are fixed.
+
+By the symmetry lemma, $\pi q$ forces that the same definition gives
+value $(n,\dot a_{n,\eta})$ at $m$. But $q\cup\pi q$ is a condition in $J$.
+Off the two columns the assignments agree, and on them the two domains
+are disjoint. This common extension forces the two columns equal,
+contradicting their forced distinctness. Thus $X$ is Dedekind-finite
+in $M$. Section~1 now gives $M\models\neg\HT$. \hfill$\square$
+
+\lead{What fails in this model}
+Every sequence of vectors in $\ell^2(X)$ has a common finite support,
+by the same enumeration argument applied to their supports. Thus $T$
+is bounded on the span of every sequence. The fibers $p^{-1}(n)$ also
+witness failure of countable multiple choice ($\CMC$). From nonempty
+finite subsets of the fibers, taking least elements would give an
+injection $\omega\to X$. The companion draft
+\href{https://github.com/CoolRmal/math-with-gpt/blob/main/papers/Choice-and-Operators/AD-CMC-HT.pdf}{\texttt{AD-CMC-HT}}
+uses a different operator to retain $\CMC$.
+
+\par\smallskip
+{\small\emph{Status.} Research draft developed with ChatGPT. No claim of priority
+is made. The argument has not been peer reviewed.\par}
+\begingroup
+\small
+\renewcommand{\refname}{\large\sffamily\color{ink}References}
+\begin{thebibliography}{BFK}
+\setlength{\itemsep}{1pt}
+\bibitem[BFK]{BFK} B. Blackadar, I. Farah and A. Karagila,
+\href{https://arxiv.org/abs/2304.09602}{\emph{Hilbert spaces without the countable
+axiom of choice}}, Proposition 6.0.3 and \S8.5.4.
+\bibitem[IT]{IT} D. Ikegami and N. Trang,
+\href{https://arxiv.org/abs/2304.00449}{\emph{Preservation of AD via forcings}},
+Theorem 5.1 and its proof.
+\bibitem[K]{K} A. S. Kechris,
+\href{https://doi.org/10.2307/2274099}{\emph{The axiom of determinacy implies
+dependent choices in $L(\R)$}}, J. Symbolic Logic 49 (1984), 161--173.
+\end{thebibliography}
+\endgroup
+\end{document}

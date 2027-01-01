@@ -1,6 +1,6 @@
 # Choice and bounded linear operators
 
-Research drafts developed with ChatGPT, December 29, 2026. The arguments have not been peer reviewed. All implications use ZF as the base theory. The consistency arguments are proposed constructions, not claims of priority.
+Research drafts developed with ChatGPT, December 2026 – January 2027. The arguments have not been peer reviewed. All implications use ZF as the base theory. The consistency arguments are proposed constructions, not claims of priority.
 
 ## Two equivalences
 
@@ -38,10 +38,11 @@ $$
 | --- | --- |
 | [Hellinger–Toeplitz without uniform boundedness](HT-UBP.pdf) · [TeX](HT-UBP.tex) | Why does HT capture the sequence version of UBP between Hilbert spaces, yet allow failure for arbitrary families? See §7 for the equivalence in ZF. |
 | [HT and the cofinality of Θ](HT-Theta.pdf) · [TeX](HT-Theta.tex) | Under AD, what does HT on the single space indexed by all sets of reals say about the cofinality of Θ? |
+| [The independence of Hellinger–Toeplitz under determinacy](AD-HT.pdf) · [TeX](AD-HT.tex) | Can two models of AD + $\mathsf{DC}_{\mathbb R}$ have the same sets of reals and disagree on HT? A positive diagonal operator witnesses failure on a space whose standard basis is also a Hamel basis. |
 | [Determinacy and countable multiple choice](AD-CMC-HT.pdf) · [TeX](AD-CMC-HT.tex) | Can countable multiple choice hold while HT fails, even under AD? |
 | [Determinacy and HT without uniform boundedness](AD-HT-UBP.pdf) · [TeX](AD-HT-UBP.tex) | Can all Hilbert-to-Hilbert linear maps be bounded while an everywhere-defined map into a Banach space is unbounded? |
 
-The last two notes take consistency of ZF + AD as their starting point. Neither separates dependent choice from countable choice.
+The last three notes assume the consistency of ZF + AD. Countable multiple choice fails in the diagonal example in `AD-HT`. The construction in `AD-CMC-HT` retains it by using projections on pairs. None of these constructions separates dependent choice from countable choice.
 
 ## Stable finiteness without tracial states
 
